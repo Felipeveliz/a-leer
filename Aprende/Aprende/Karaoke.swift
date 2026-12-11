@@ -69,6 +69,12 @@ enum Karaoke {
         let grupos: [Int]
     }
 
+    /// Cuánto antes de lo que dice la tabla entra la voz, de la primera vuelta en
+    /// adelante. La tabla marca el golpe fuerte, pero los versos arrancan con una
+    /// palabra corta ANTES del golpe ("I'm", "And", "I got"): sin esto, el "I'm" del
+    /// pedacito 2 se oía al final del 1 y faltaba en el suyo (Felipe, en el iPhone).
+    private static let anticipo = 0.5
+
     private static let entrada = Array(0...3)
     private static let vuelta = Array(4...19)
     private static let dePares = Array(repeating: 2, count: 8)
@@ -104,20 +110,22 @@ enum Karaoke {
     private static func construye() -> ([VersoKaraoke], [BloqueKaraoke]) {
         var versos: [VersoKaraoke] = []
         var bloques: [BloqueKaraoke] = []
-        for seccion in secciones {
+        for (numero, seccion) in secciones.enumerated() {
             // Un dedazo en estas tablas descuadra la canción en silencio.
             guard seccion.renglones.count == seccion.inicios.count,
                   seccion.grupos.reduce(0, +) == seccion.renglones.count else {
                 assertionFailure("Sección mal armada: \(seccion.nombre)")
                 continue
             }
+            let antes = numero == 0 ? 0 : anticipo
             var siguiente = 0
             for cuantos in seccion.grupos {
                 let primero = versos.count
                 for i in siguiente..<(siguiente + cuantos) {
                     let fin = i + 1 < seccion.inicios.count ? seccion.inicios[i + 1] : seccion.fin
                     versos.append(VersoKaraoke(renglon: seccion.renglones[i],
-                                               tramo: Tramo(inicio: seccion.inicios[i], fin: fin),
+                                               tramo: Tramo(inicio: seccion.inicios[i] - antes,
+                                                            fin: fin - antes),
                                                bloque: bloques.count))
                 }
                 bloques.append(BloqueKaraoke(id: bloques.count,

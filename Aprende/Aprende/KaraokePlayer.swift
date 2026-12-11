@@ -150,7 +150,9 @@ final class KaraokePlayer: ObservableObject {
       // Justo después de saltar, YouTube todavía contesta con el segundo viejo.
       if (Date.now() < saltoHasta) { return; }
       avisa({ tipo: 'tiempo', segundo: t });
-      if (tramo && t >= tramo.b) {
+      // Al repetir se corta un poco antes: entre que se pide el salto y deja de
+      // sonar pasa un instante, y ahí se colaba la primera palabra del siguiente.
+      if (tramo && t >= tramo.b - (tramo.repite ? 0.15 : 0)) {
         if (tramo.repite) { salta(tramo.a); } else { tramo = null; video.pauseVideo(); }
       }
     }, 80);

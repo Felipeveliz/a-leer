@@ -925,7 +925,7 @@ Lo aprendido antes, que sigue valiendo:
 
 ### 1.3: solo en TestFlight
 
-La **1.3 (21)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
+La **1.3 (22)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
 el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
 contra la base real (escribir bien, y 403 al leer, listar, borrar o mandar campos de más).
 Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los tests
@@ -934,7 +934,8 @@ Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los
 - [ ] Karaoke en el iPhone: que el video abra y suene, que el pedacito se repita, la 🐢 y
       "¡Ya me la sé!".
 - [ ] **Los tiempos son un borrador**: los sacó Gemini oyendo el video y salieron demasiado
-      parejos. Se corrigen en Métricas de aprendizaje › Ajustar el karaoke. Cuando queden
+      parejos. Felipe oyó el "I'm" del pedacito 2 al final del 1; desde la build 22 todo va
+      medio segundo antes (`Karaoke.anticipo`), a ojo y sin haberlo oído. Se corrigen en Métricas de aprendizaje › Ajustar el karaoke. Cuando queden
       bien, pasarlos a `Karaoke.secciones`.
 - [ ] Usar la app en el iPhone, salir de ella y ver que
       `python3 scripts/avance.py` lo enseñe.
