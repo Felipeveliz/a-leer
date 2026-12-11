@@ -124,7 +124,7 @@ el build › Manage › "None of the algorithms mentioned above" › Save.
 
 Las respuestas están en `AppStoreMetadata/es-MX.md` y no cambian mientras la app no
 cambie: Content Rights sin contenido de terceros, edad **4+** (todo en "ninguno", sin
-marcar Made for Kids), privacidad **Data Not Collected** —hay que pulsar **Publish**, no
+marcar Made for Kids), privacidad (desde la 1.3 **sí** recopila: nombre e interacción) —hay que pulsar **Publish**, no
 solo guardar— y cumplimiento de exportación **sin cifrado**.
 
 Dos campos más no se piden hasta que pulsas "Add for Review", y entonces te frenan:

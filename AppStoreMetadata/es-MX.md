@@ -17,7 +17,7 @@ Idioma principal de la app: **español (México)**. Es el único localizado.
 | Publicidad | Ninguna |
 | Clasificación por edad | 4+ |
 | Made for Kids | **No** (ver nota al final) |
-| Versión | 1.2.1 (build 13) |
+| Versión | 1.3 (build 25) |
 
 ## Nombre (30 caracteres máx.)
 
@@ -47,10 +47,10 @@ Tres módulos para los primeros pasos: leer sílabas y palabras, sumar del 2 al 
 ("This field contains one or more invalid characters").
 
 ```
-Aprende es una app sencilla para acompañar a un niño en sus primeros pasos con la lectura, los números y la escritura a mano. Sin anuncios, sin cuentas y sin recopilar ningún dato.
+Aprende es una app sencilla para acompañar a un niño en sus primeros pasos con la lectura, los números y la escritura a mano. Sin cuentas y sin anuncios propios.
 
 ESPAÑOL
-Sílabas para leer en voz alta, agrupadas por familia (la, le, li, lo, lu / ra, re, ri...). Palabras que se pueden separar en sílabas de colores con un toque, para ver cómo se arman. Y una oración completa que se practica por partes: primero las sílabas, luego las palabras y al final la frase entera.
+Sílabas para leer en voz alta, agrupadas por familia (la, le, li, lo, lu / ra, re, ri...). Palabras que se pueden separar en sílabas de colores con un toque, para ver cómo se arman. Y diez oraciones que se practican por partes: primero las sílabas, luego las palabras y al final la frase entera.
 
 MATEMÁTICAS
 Sumas con resultado del 2 al 6, el rango con el que se empieza. El niño toca la respuesta entre cinco opciones grandes; si acierta, el botón se pone verde, y si no, se mueve un poco y lo vuelve a intentar. Nunca hay un tache rojo. Un botón de ábaco muestra los dos sumandos en cuentas de colores para contarlos.
@@ -62,14 +62,17 @@ Cada palabra pasa por tres fases: las letras una por una, la palabra completa le
 
 Funciona con el dedo y con Apple Pencil. Las palabras están ordenadas de la más fácil de trazar a la más difícil, y los números también.
 
+KARAOKE
+Una canción navideña en inglés para aprenderla por pedacitos. Cada pedacito se repite hasta que el niño se lo sabe, y luego se canta junto con los anteriores. El video lo muestra YouTube y necesita internet.
+
 PROGRESO
 Cada palabra y cada número terminados dan una estrella, que se guarda en el dispositivo para que el niño vea lo que ya logró.
 
 MÉTRICAS DE APRENDIZAJE
-Debajo de los tres módulos, detrás de una puerta que pide escribir con dígitos una cantidad escrita con letra. Adentro, un adulto ve cómo va el niño letra por letra: cuáles domina, cuáles le cuestan y por qué falla, si su trazo mejora semana a semana y cómo va con las sumas. Todo se mide y se queda en el dispositivo.
+Debajo de los módulos, detrás de una puerta que pide escribir con dígitos una cantidad escrita con letra. Adentro, un adulto ve cómo va el niño letra por letra: cuáles domina, cuáles le cuestan y por qué falla, si su trazo mejora semana a semana, cómo va con las sumas y cuánto tiempo usa la app.
 
 PRIVACIDAD
-Aprende no recopila ningún dato. No tiene cuentas, ni analítica, ni publicidad. Las estrellas y el avance se guardan solo en el dispositivo y se borran si se borra la app; el nombre del niño nunca sale de ahí. La app se conecta a internet para dos cosas, las dos sin datos del niño: avisar si hay una versión nueva, y enviar la idea que un adulto escriba desde esa misma sección. Ahí también se puede dejar una propina voluntaria, que no desbloquea nada: la app es gratis y completa sin pagar.
+Al entrar por primera vez, la mamá, el papá o el tutor acepta los términos. Guardamos el nombre del niño, su avance y cuánto tiempo usa la app para saber cómo aprenden los niños y mejorarla. No se vende ni se usa para publicidad, y se puede pedir que se borre. En la sección de métricas también se puede dejar una propina voluntaria, que no desbloquea nada: la app es gratis y completa sin pagar.
 
 Pensada para niños de preescolar y primero de primaria, para usarse con un adulto cerca.
 ```
@@ -77,9 +80,13 @@ Pensada para niños de preescolar y primero de primaria, para usarse con un adul
 ## Novedades de esta versión (4000 máx.)
 
 ```
-Arregla el envío de ideas desde Métricas de aprendizaje: los mensajes se quedaban guardados en el dispositivo en vez de llegar, y ahora salen bien. Si escribiste una idea antes y no llegó, se manda sola al abrir la app.
+Karaoke: una canción navideña en inglés para aprenderla por pedacitos que se repiten, sola o juntando los que ya se sabe.
 
-Nada más cambia: la práctica del niño sigue sin salir del dispositivo.
+Nueve oraciones más en Leer una oración, con las palabras que ya practica.
+
+En Métricas de aprendizaje ahora se ve cuánto tiempo usa la app.
+
+Al abrir esta versión, la mamá, el papá o el tutor acepta los términos. Desde ahora guardamos el nombre del niño, su avance y el tiempo de uso para saber cómo aprenden los niños y mejorar la app.
 ```
 
 ## Palabras clave (100 caracteres máx., separadas por comas, sin espacios)
@@ -98,11 +105,12 @@ leer,escribir,silabas,trazar,abecedario,preescolar,caligrafia,sumas,lectura,niñ
 
 ## Privacidad de la app (cuestionario de App Store Connect)
 
-**Respuesta: "No se recopilan datos" (Data Not Collected).**
+Desde la 1.3 **sí se recopilan datos** (hasta la 1.2.1 era "Data Not Collected"):
 
-La app no tiene red, ni SDK de terceros, ni analítica. Lo único que persiste es el
-conjunto de estrellas en `UserDefaults`, que nunca sale del dispositivo: eso no cuenta
-como recopilación según las definiciones de Apple.
+| Dato | Para qué | ¿Ligado a la identidad? | ¿Rastreo? |
+|---|---|---|---|
+| Nombre | Analítica | Sí | No |
+| Interacción con el producto | Analítica | Sí | No |
 
 ## Clasificación por edad
 
@@ -116,36 +124,31 @@ Todas las preguntas del cuestionario en "Ninguno". Resultado esperado: **4+**.
 ## Notas al revisor
 
 ```
-Aprende es una app educativa para un niño de preescolar. No requiere cuenta ni conexión:
-se puede revisar todo desde la pantalla de inicio sin configurar nada.
+WHAT IS NEW IN 1.3
 
-Para probar el módulo Escribe: Escribe › Palabras › elegir una palabra. Hay que trazar
-empezando en el punto verde y siguiendo la flecha; la app valida la dirección del trazo,
-no solo la forma. Funciona con el dedo en el simulador.
+1. TERMS SCREEN ON FIRST LAUNCH
+The first screen asks a parent or guardian to accept the terms. It says what is stored and why. To accept, type in digits the number written out in Spanish words and tap "Acepto". Examples: "cuarenta y siete" = 47, "treinta y dos" = 32, "veintitres" = 23, "dieciseis" = 16, "cincuenta y uno" = 51. A different number is shown after each failed attempt. It is there so that a child cannot accept on their own. Nothing is sent before it is accepted. People updating from 1.2.1 see it too.
 
-La app no recopila ningún dato y no se conecta a internet.
+2. DATA COLLECTION (THE PRIVACY ANSWERS CHANGED)
+After acceptance the app stores the child's name, learning progress (letters, numbers, sums, stars, karaoke step), days and time of use, app version, the accepted terms version and date, and a random code. It is stored in Google Firebase (Firestore), linked to the name, and used only for analytics to improve the app. No tracking, no advertising use, no sale. There is no third-party SDK: the app writes over HTTPS and cannot read, list or delete anything. A parent can ask for deletion with the code shown in "Metricas de aprendizaje" > "Acerca de Aprende". The privacy policy describes all of this, with an English section.
+
+3. KARAOKE
+A new module to learn one Christmas song in short repeated pieces. The song plays in YouTube's official embedded player, always visible on screen; the app does not copy or store the audio or the video. The lyrics are downloaded from LRCLIB, a public lyrics catalogue. It needs an internet connection.
+
+4. NINE MORE SENTENCES in the Spanish reading module, and time of use in the statistics screen.
+
+UNCHANGED SINCE 1.2
+
+PARENTAL GATE: the "Metricas de aprendizaje" button under the modules opens the same kind of number gate. Behind it: statistics, About, a tip jar and a feedback form.
+
+IN-APP PURCHASES: four consumables (10, 25, 50 and 100 MXN) inside "Invitame un cafe". They are voluntary tips and unlock nothing. They sit behind the parental gate.
+
+FEEDBACK FORM: "Enviame una idea" sends the text the adult types plus device model, OS version and app version. No name and nothing about the child's practice.
+
+VERSION CHECK: the app asks the iTunes Lookup API whether a newer version is published and shows a blocking update screen if so. The build under review is newer than the published one, so it will not appear.
+
+NO ACCOUNT: there is no registration or login.
 ```
-
-## Lo que cambia con la 1.3 (todavía sin publicar)
-
-Lo de arriba es lo publicado con la 1.2.1. Al crear la 1.3 hay que sustituir:
-
-**Cuestionario de privacidad** — deja de ser "No se recopilan datos":
-
-| Dato | Para qué | ¿Ligado a la identidad? | ¿Rastreo? |
-|---|---|---|---|
-| Nombre | Analítica | Sí | No |
-| Interacción con el producto | Analítica | Sí | No |
-
-**Descripción** — "Todo se mide y se queda en el dispositivo" y el bloque PRIVACIDAD pasan a:
-
-```
-PRIVACIDAD
-Al entrar por primera vez, la mamá, el papá o el tutor acepta los términos. Guardamos el nombre del niño, su avance y cuánto tiempo usa la app para saber cómo aprenden los niños y mejorarla. No se vende ni se usa para publicidad, y se puede pedir que se borre. No hay anuncios ni cuentas.
-```
-
-**Notas al revisor** (en inglés): explicar la pantalla de términos, que el número escrito con
-letra se contesta con dígitos ("cuarenta y siete" = 47), y qué se guarda y dónde.
 
 ## Nota: categoría Kids
 

@@ -925,7 +925,12 @@ Lo aprendido antes, que sigue valiendo:
   nombre 30, subtítulo 30, texto promocional 170, descripción 4000, palabras clave 100,
   novedades 4000.
 
-### 1.3: solo en TestFlight
+### 1.3: preparada para la App Store, sin enviar
+
+Felipe la dio por final el 11 de diciembre. En App Store Connect ya está creada con la build
+25, textos, notas del revisor y salida automática. **Faltan dos cosas para enviarla**: las
+respuestas de privacidad (solo se cambian en la web, con su sesión) y qué declarar en
+derechos de contenido, que hoy dice que no hay contenido de terceros.
 
 La **1.3 (25)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
 el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
@@ -939,14 +944,12 @@ Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los
       parejos. Felipe oyó la primera palabra del 2 y del 3 al final del anterior; desde la
       build 23 todo va 0.65 s antes (`Karaoke.anticipo`), a ojo y sin haberlo oído. Se corrigen en código; la pantalla de ajuste está oculta (Felipe) y solo existe en DEBUG. Cuando queden
       bien, pasarlos a `Karaoke.secciones`.
-- [ ] Usar la app en el iPhone, salir de ella y ver que
-      `python3 scripts/avance.py` lo enseñe.
+- [x] El avance llega a Firestore: el de Eliab entró el 11 de diciembre desde la build 25.
 - [ ] La letra descargada es la de Nat King Cole; confirmar que DENIS canta la misma.
 - [ ] Términos en el iPhone: que salgan al actualizar y que al aceptar se entre.
 - [ ] **Antes de publicar la 1.3 en la App Store**:
-  - Cambiar las respuestas de privacidad, que **dejan de ser "Data Not Collected"**, la
-    descripción, las novedades y las notas del revisor. Lo que hay que poner está en
-    `AppStoreMetadata/es-MX.md`, "Lo que cambia con la 1.3".
+  - Respuestas de privacidad: **dejan de ser "Data Not Collected"**. Las nuevas están en
+    `AppStoreMetadata/es-MX.md`.
   - Decidir si el Karaoke sale ahí (letra ajena y YouTube dentro de una app de niños).
   - Que un abogado lea `terminos.html` y `privacidad.html`, o dejar España fuera: ahí la ley
     es más estricta con datos de niños.
