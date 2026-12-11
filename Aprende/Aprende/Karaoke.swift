@@ -71,9 +71,14 @@ enum Karaoke {
 
     /// Cuánto antes de lo que dice la tabla entra la voz, de la primera vuelta en
     /// adelante. La tabla marca el golpe fuerte, pero los versos arrancan con una
-    /// palabra corta ANTES del golpe ("I'm", "And", "I got"): sin esto, el "I'm" del
-    /// pedacito 2 se oía al final del 1 y faltaba en el suyo (Felipe, en el iPhone).
-    private static let anticipo = 0.5
+    /// palabra ANTES del golpe ("I'm", "Someone", "I got"): sin esto, el "I'm" del
+    /// pedacito 2 se oía al final del 1 y faltaba en el suyo, y lo mismo el "someone"
+    /// del 3 (Felipe, en el iPhone).
+    private static let anticipo = 0.65
+
+    /// Margen al arrancar un pedacito. Oír una pizca del anterior no estorba; que falte
+    /// la primera palabra, sí.
+    private static let margenDeEntrada = 0.15
 
     private static let entrada = Array(0...3)
     private static let vuelta = Array(4...19)
@@ -179,6 +184,7 @@ enum Karaoke {
     static func tramo(de rango: ClosedRange<Int>, en tramos: [Tramo]) -> Tramo {
         let primero = bloques[rango.lowerBound].versos.lowerBound
         let ultimo = bloques[rango.upperBound].versos.upperBound - 1
-        return Tramo(inicio: tramos[primero].inicio, fin: tramos[ultimo].fin)
+        return Tramo(inicio: max(0, tramos[primero].inicio - margenDeEntrada),
+                     fin: tramos[ultimo].fin)
     }
 }
