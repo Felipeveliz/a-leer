@@ -105,11 +105,12 @@ leer,escribir,silabas,trazar,abecedario,preescolar,caligrafia,sumas,lectura,niñ
 
 ## Privacidad de la app (cuestionario de App Store Connect)
 
-Desde la 1.3 **sí se recopilan datos** (hasta la 1.2.1 era "Data Not Collected"):
+**Publicado el 11 de diciembre.** Desde la 1.3 **sí se recopilan datos** (hasta la 1.2.1 era "Data Not Collected"):
 
 | Dato | Para qué | ¿Ligado a la identidad? | ¿Rastreo? |
 |---|---|---|---|
 | Nombre | Analítica | Sí | No |
+| ID de usuario (el código al azar de cada niño) | Analítica | Sí | No |
 | Interacción con el producto | Analítica | Sí | No |
 
 ## Clasificación por edad

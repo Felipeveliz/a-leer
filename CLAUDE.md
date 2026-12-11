@@ -928,9 +928,10 @@ Lo aprendido antes, que sigue valiendo:
 ### 1.3: preparada para la App Store, sin enviar
 
 Felipe la dio por final el 11 de diciembre. En App Store Connect ya está creada con la build
-25, textos, notas del revisor y salida automática. **Faltan dos cosas para enviarla**: las
-respuestas de privacidad (solo se cambian en la web, con su sesión) y qué declarar en
-derechos de contenido, que hoy dice que no hay contenido de terceros.
+25, textos, notas del revisor y salida automática. Las respuestas de privacidad nuevas ya están
+publicadas. Sale **con karaoke y letra**, tal como la probó (decisión de Felipe, sabiendo que
+la letra no tiene permiso). **Falta la declaración de derechos de contenido**: hoy dice que no
+hay contenido de terceros, y declarar que se tienen los derechos lo hace Felipe, no el agente.
 
 La **1.3 (25)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
 el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
@@ -948,9 +949,8 @@ Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los
 - [ ] La letra descargada es la de Nat King Cole; confirmar que DENIS canta la misma.
 - [ ] Términos en el iPhone: que salgan al actualizar y que al aceptar se entre.
 - [ ] **Antes de publicar la 1.3 en la App Store**:
-  - Respuestas de privacidad: **dejan de ser "Data Not Collected"**. Las nuevas están en
-    `AppStoreMetadata/es-MX.md`.
-  - Decidir si el Karaoke sale ahí (letra ajena y YouTube dentro de una app de niños).
+  - El manifiesto `PrivacyInfo.xcprivacy` no declara el ID de usuario y la ficha sí:
+    agregarlo en la siguiente build.
   - Que un abogado lea `terminos.html` y `privacidad.html`, o dejar España fuera: ahí la ley
     es más estricta con datos de niños.
   - Riesgo conocido: Apple puede objetar que sin aceptar no se pueda usar la app (guideline
