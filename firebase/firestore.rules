@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Avance de los niños cuyo adulto encendió "Compartir el avance".
+// Avance de los niños que usan Aprende.
 //
 // Mismo modelo que `invitacion-eliab`: no hay cuentas, así que el permiso es
 // conocer el id. Cada iPhone o iPad genera el suyo: 24 caracteres al azar.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cómo van los niños cuyo adulto encendió "Compartir el avance".
+"""Cómo van los niños que usan Aprende.
 
     python3 scripts/avance.py              resumen de todos
     python3 scripts/avance.py Eliab        solo quien se llame así, día por día
@@ -107,7 +107,7 @@ def main():
     except urllib.error.HTTPError as e:
         sys.exit(f"Firebase contestó {e.code}. Si es la sesión: npx firebase-tools login")
     if not ninos:
-        print("Todavía no hay ningún niño que comparta su avance.")
+        print("Todavía no ha llegado el avance de ningún niño.")
 
 
 if __name__ == "__main__":

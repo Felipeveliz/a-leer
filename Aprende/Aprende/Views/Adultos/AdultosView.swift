@@ -47,15 +47,6 @@ struct AdultosView: View {
             .buttonStyle(PressDownButtonStyle())
 
             NavigationLink {
-                CompartirAvanceView()
-            } label: {
-                FilaDeAdulto(emoji: "📡", titulo: "Compartir el avance",
-                             detalle: "Apagado hasta que tú lo enciendas",
-                             color: Palette.purple)
-            }
-            .buttonStyle(PressDownButtonStyle())
-
-            NavigationLink {
                 AjusteKaraokeView()
             } label: {
                 FilaDeAdulto(emoji: "🎤", titulo: "Ajustar el karaoke",

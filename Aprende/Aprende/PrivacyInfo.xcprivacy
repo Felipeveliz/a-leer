@@ -2,8 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- La app no rastrea. Los datos de abajo solo salen si un adulto enciende
-	     "Compartir el avance", que viene apagado (ver AvanceRemoto.swift). -->
+	<!-- La app no rastrea. Los datos de abajo se mandan siempre (ver
+	     AvanceRemoto.swift). -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>

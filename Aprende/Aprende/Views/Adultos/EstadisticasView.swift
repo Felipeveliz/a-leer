@@ -10,8 +10,7 @@ import SwiftUI
 //   · ¿practica seguido?                   → constancia
 //   · ¿cómo va con las sumas?              → tino y apoyo del ábaco
 //
-// Todo se calcula en `Estadisticas` y se lee de `PracticeLog`, que nunca sale
-// del dispositivo.
+// Todo se calcula en `Estadisticas` y se lee de `PracticeLog`.
 
 struct EstadisticasView: View {
     @ObservedObject private var log = PracticeLog.shared

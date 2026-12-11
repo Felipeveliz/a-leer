@@ -7,8 +7,7 @@ import SwiftUI
 // el avance ("¿la 's' le cuesta menos que hace un mes?"). Tres tablas que crecen
 // despacio: una fila por glifo, una por día y una por suma.
 //
-// Nada de esto sale del dispositivo salvo que un adulto encienda "Compartir el
-// avance" (`AvanceRemoto`), que viene apagado.
+// Se guarda aquí, y `AvanceRemoto` manda una copia a Firestore.
 //
 // Lo que se mide aquí es el AVANCE del niño, no el uso de la app; el tiempo en
 // pantalla va aparte, en `TiempoDeUso`. Cada número de aquí tiene que

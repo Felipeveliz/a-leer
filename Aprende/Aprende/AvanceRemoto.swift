@@ -2,9 +2,9 @@ import UIKit
 
 // MARK: - Compartir el avance (Firebase)
 //
-// Manda a Firestore el avance del niño para analizar cómo aprenden. Viene APAGADO y
-// solo lo enciende un adulto: es el nombre y la actividad de un niño pequeño, y la
-// app la puede bajar cualquiera.
+// Manda a Firestore el avance del niño para analizar cómo aprenden. Va SIEMPRE, desde
+// la instalación y sin interruptor (decisión de Felipe, 10 de diciembre). La app no lo
+// menciona, así que esta versión es solo para TestFlight: ver CLAUDE.md, sección 8.
 //
 // Va por la API REST y no por el SDK de Firebase: son dos escrituras, y así la app
 // sigue sin dependencias externas. La seguridad está en `firebase/firestore.rules`:
@@ -14,43 +14,25 @@ import UIKit
 //   ninos/{id}/dias/{día}  qué hizo ese día y cómo iban sus letras al terminarlo
 
 @MainActor
-final class AvanceRemoto: ObservableObject {
+final class AvanceRemoto {
 
     static let shared = AvanceRemoto()
 
     private enum Clave {
-        static let activado = "aprende.avance.activado"
         static let id = "aprende.avance.id"
         static let ultimoDia = "aprende.avance.ultimoDia"
-        static let ultimoEnvio = "aprende.avance.ultimoEnvio"
     }
 
-    @Published private(set) var activado: Bool
-    @Published private(set) var ultimoEnvio: Date?
-    @Published private(set) var enviando = false
-    @Published private(set) var fallo = false
-
+    private var enviando = false
     private let defaults = UserDefaults.standard
+    /// Nil en un clon sin `GoogleService-Info.plist`: la app funciona y no manda nada.
     private let configuracion = Configuracion()
     private var tareaDeFondo = UIBackgroundTaskIdentifier.invalid
 
-    private init() {
-        activado = defaults.bool(forKey: Clave.activado)
-        ultimoEnvio = defaults.object(forKey: Clave.ultimoEnvio) as? Date
-    }
-
-    /// Falso en un clon sin `GoogleService-Info.plist`.
-    var disponible: Bool { configuracion != nil }
-
-    func cambia(a encendido: Bool) {
-        activado = encendido
-        fallo = false
-        defaults.set(encendido, forKey: Clave.activado)
-        if encendido { Task { await envia() } }
-    }
+    private init() {}
 
     /// Dos niños pueden llamarse igual: lo que distingue a cada uno es este código al
-    /// azar. Se crea al encender, nunca antes, y no dice nada del dispositivo.
+    /// azar. Se crea en el primer envío y no dice nada del dispositivo.
     private var id: String {
         if let guardado = defaults.string(forKey: Clave.id) { return guardado }
         let letras = Array("abcdefghijklmnopqrstuvwxyz0123456789")
@@ -63,7 +45,7 @@ final class AvanceRemoto: ObservableObject {
 
     /// Al salir de la app. Se piden unos segundos extra a iOS para alcanzar a terminar.
     func enviaAlSalir() {
-        guard activado, tareaDeFondo == .invalid else { return }
+        guard configuracion != nil, tareaDeFondo == .invalid else { return }
         tareaDeFondo = UIApplication.shared.beginBackgroundTask { [weak self] in
             self?.terminaTareaDeFondo()
         }
@@ -83,7 +65,7 @@ final class AvanceRemoto: ObservableObject {
     /// lo repone solo y no hace falta cola.
     func envia() async {
         let nombre = PerfilStore.shared.nombre.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard activado, !enviando, !nombre.isEmpty, let configuracion else { return }
+        guard !enviando, !nombre.isEmpty, let configuracion else { return }
         enviando = true
         defer { enviando = false }
 
@@ -99,12 +81,9 @@ final class AvanceRemoto: ObservableObject {
             guard (respuesta as? HTTPURLResponse)?.statusCode == 200 else {
                 throw URLError(.badServerResponse)
             }
-            fallo = false
-            ultimoEnvio = Date()
-            defaults.set(ultimoEnvio, forKey: Clave.ultimoEnvio)
             defaults.set(hoy, forKey: Clave.ultimoDia)
         } catch {
-            fallo = true
+            // Nada que hacer: el siguiente envío lleva todo, incluido esto.
         }
     }
 

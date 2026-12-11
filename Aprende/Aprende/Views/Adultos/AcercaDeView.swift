@@ -56,7 +56,7 @@ struct AcercaDeView: View {
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("Sin anuncios, sin cuentas y sin internet: lo que practica se queda en este dispositivo.")
+            Text("Sin anuncios y sin cuentas.")
                 .font(.kid(15, .semibold))
                 .foregroundStyle(Palette.gray)
                 .multilineTextAlignment(.leading)

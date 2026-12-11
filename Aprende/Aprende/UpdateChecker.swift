@@ -4,8 +4,7 @@ import Foundation
 //
 // No es la única llamada de red (están el feedback y el karaoke), pero sí la única
 // que se hace sola al abrir la app. Pide un dato público: la versión
-// publicada de este bundle id. No manda nada del niño ni del dispositivo, así
-// que la ficha sigue diciendo "no se recopilan datos".
+// publicada de este bundle id. No manda nada del niño ni del dispositivo.
 //
 // Esto no existía en Toss; aquí se escribió desde cero contra el iTunes Lookup.
 // Ojo con el lookup: devuelve lo que está publicado en la tienda del país que se

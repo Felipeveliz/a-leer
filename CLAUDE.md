@@ -320,10 +320,10 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
   `MatematicasView`. Solo sale del dispositivo por `AvanceRemoto`.
 - **`TiempoDeUso`** — segundos con la app en pantalla por día (`aprende.tiempo.dias`). Lo
   arranca y lo para `AprendeApp` según `scenePhase`.
-- **`AvanceRemoto`** — "Compartir el avance": manda el avance a Firestore, proyecto
-  **`aprende-avance`**, propio de esta app. **Apagado** hasta que un adulto lo enciende.
+- **`AvanceRemoto`** — manda el avance a Firestore, proyecto **`aprende-avance`**, propio
+  de esta app. **Siempre, desde la instalación y sin interruptor** (sección 5).
   Escribe `ninos/{id}` (cómo va hoy) y `ninos/{id}/dias/{yyyy-MM-dd}` (qué hizo ese día y la
-  foto de sus letras) al encenderlo y cada vez que la app pasa al fondo. Siempre manda el
+  foto de sus letras) cada vez que la app pasa al fondo. Siempre manda el
   estado completo, así que un envío perdido lo repone el siguiente y no hay cola. El `id`
   son 24 caracteres al azar: el nombre se repite entre niños. Va por la **API REST, sin el
   SDK**, para seguir sin dependencias. La seguridad vive en `firebase/firestore.rules`:
@@ -417,7 +417,7 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
 ├── .claude/skills/            ios-deploy · capturas-app-store · qa-aprende
 ├── index.html                  Versión web (GitHub Pages), origen de los contenidos
 ├── scripts/
-│   ├── avance.py               Cómo van los niños que comparten su avance
+│   ├── avance.py               Cómo van los niños, leído de Firestore
 │   ├── asc.py                  Cliente de la API de App Store Connect
 │   ├── make_icon.swift         Genera el AppIcon de 1024
 │   └── render_glyphs.swift     Revisión visual de los trazos
@@ -452,7 +452,7 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
         ├── DriveFeedbackClient.swift  Subida a Google Drive
         ├── DriveCredentials.sample.swift  Plantilla; la real está fuera de git
         ├── TiempoDeUso.swift       Segundos en pantalla por día
-        ├── AvanceRemoto.swift      Envío del avance a Firestore (apagado de fábrica)
+        ├── AvanceRemoto.swift      Envío del avance a Firestore (siempre)
         ├── Karaoke.swift           Versos, tiempos y pasos de la canción
         ├── KaraokeStore.swift      Paso, ajustes y letra descargada
         ├── KaraokePlayer.swift     Reproductor de YouTube (WKWebView)
@@ -475,7 +475,6 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
             ├── Adultos/
             │   ├── AdultosView.swift       Puerta de adulto + menú
             │   ├── EstadisticasView.swift  Cómo va el niño
-            │   ├── CompartirAvanceView.swift Qué se envía y el interruptor
             │   ├── AjusteKaraokeView.swift Corregir cuándo empieza cada pedacito
             │   ├── AcercaDeView.swift      Versión y buscar actualizaciones
             │   ├── CafeView.swift          Propinas
@@ -581,11 +580,12 @@ No "arreglar" nada de esto sin consultarlo con Felipe:
   verificar, y contar sílabas vistas no dice nada.
 - **El mapa de letras va separado por caja** (minúsculas, mayúsculas, números). Juntas,
   la "l" y la "I" de Irma son la misma barra vertical y el adulto no sabe cuál mira.
-- **El nombre y el avance del niño solo salen si un adulto lo enciende** (Felipe, 10 de
-  diciembre: quiere explorar analíticas de aprendizaje). "Compartir el avance" viene
-  apagado y la pantalla dice qué se manda **antes** del interruptor. No se enciende solo,
-  ni se registra a quien no lo encendió: son niños pequeños y la app la baja cualquiera.
-  El **feedback sigue siendo anónimo**, sin nombre ni práctica.
+- **El avance de cada niño se comparte siempre** (Felipe, 10 de diciembre: *"eso es
+  mandatorio, no se lo íbamos a preguntar al usuario, ya va default desde la
+  instalación"*). Sin interruptor, y **la app no lo menciona**: ni dice que se guarda
+  información ni dice que no (también de ese día). Eso vale para TestFlight, donde el
+  único tester es él; publicarla así está en la sección 8. El **feedback sigue siendo
+  anónimo**.
 - **Las propinas se cobran en pesos** (10 / 25 / 50 / 100 MXN): Toss cobra en dólares y
   esto es México. No desbloquean nada y la pantalla lo dice. En los otros 17 países
   queda la conversión automática de Apple hasta que se ajuste país por país.
@@ -596,7 +596,7 @@ No "arreglar" nada de esto sin consultarlo con Felipe:
   futuro: si alguna versión sube el iOS mínimo, quien no pueda instalarla se queda con
   la app bloqueada para siempre.
 - **Sin cuentas. Red:** buscar actualizaciones (iTunes Lookup), subir el feedback cuando el
-  adulto escribe uno, el avance si lo encendió y, solo al entrar al Karaoke, el video de YouTube
+  adulto escribe uno, el avance del niño y, solo al entrar al Karaoke, el video de YouTube
   y la letra (LRCLIB). Lo único que
   persiste es `UserDefaults`.
 - **Solo en países hispanohablantes** (decisión de Felipe, 22 de noviembre): los 18
@@ -913,8 +913,8 @@ Lo aprendido antes, que sigue valiendo:
 
 ### 1.3: solo en TestFlight
 
-La **1.3 (16)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
-"Compartir el avance" y el tiempo en la app. Las reglas de Firestore sí se comprobaron
+La **1.3 (18)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
+el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
 contra la base real (escribir bien, y 403 al leer, listar, borrar o mandar campos de más).
 Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los tests
 (`Models.swift` cambió) compilan pero **no se corrieron**.
@@ -924,10 +924,16 @@ Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los
 - [ ] **Los tiempos son un borrador**: los sacó Gemini oyendo el video y salieron demasiado
       parejos. Se corrigen en Métricas de aprendizaje › Ajustar el karaoke. Cuando queden
       bien, pasarlos a `Karaoke.secciones`.
-- [ ] Encender "Compartir el avance" en el iPhone, salir de la app y ver que
+- [ ] Usar la app en el iPhone, salir de ella y ver que
       `python3 scripts/avance.py` lo enseñe.
 - [ ] La letra descargada es la de Nat King Cole; confirmar que DENIS canta la misma.
-- [ ] **Antes de publicar la 1.3 en la App Store**: decidir si el Karaoke sale ahí (letra
+- [ ] **No publicar la 1.3 en la App Store sin resolver el permiso de los papás.** Enviaría
+      el nombre y la actividad de niños pequeños de 18 países sin pedirlo, y a quien ya la
+      tiene le prometimos lo contrario (`privacidad.html`, que además se abre desde "Acerca
+      de"). Hace falta al menos decirlo en la app y en esa página. Apple exige consentimiento
+      (guideline 5.1) y las leyes de datos de menores, el de los padres. En TestFlight no
+      hay problema: el único tester es Felipe.
+- [ ] **También antes de publicarla**: decidir si el Karaoke sale ahí (letra
       ajena y YouTube dentro de una app de niños); cambiar en App Store Connect las
       respuestas de privacidad, que **dejan de ser "Data Not Collected"** (nombre y
       actividad, ligados al niño, sin rastreo; `PrivacyInfo.xcprivacy` ya lo declara);
