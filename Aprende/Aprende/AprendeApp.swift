@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct AprendeApp: App {
     @ObservedObject private var candado = UpdateGate.shared
+    @ObservedObject private var terminos = TerminosStore.shared
     @Environment(\.scenePhase) private var fase
 
     var body: some Scene {
@@ -49,10 +50,16 @@ struct AprendeApp: App {
         if let atajo = QAShortcut.pedida {
             atajo.vista
         } else {
-            HomeView()
+            inicio
         }
         #else
-        HomeView()
+        inicio
         #endif
+    }
+
+    /// Sin aceptar los términos no hay nada más: ni el inicio ni la captura del nombre.
+    @ViewBuilder
+    private var inicio: some View {
+        if terminos.aceptados { HomeView() } else { TerminosView() }
     }
 }

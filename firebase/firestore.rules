@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// Avance de los niños que usan Aprende.
+// Avance de los niños que usan Aprende. Solo entra con los términos aceptados: sin
+// `terminos` y `aceptadoEn`, el documento del niño se rechaza.
 //
 // Mismo modelo que `invitacion-eliab`: no hay cuentas, así que el permiso es
 // conocer el id. Cada iPhone o iPad genera el suyo: 24 caracteres al azar.
@@ -34,11 +35,13 @@ service cloud.firestore {
 
     function ninoValido() {
       let d = request.resource.data;
-      let campos = ['nombre', 'version', 'segundos', 'estrellas', 'karaoke',
+      let campos = ['nombre', 'version', 'terminos', 'aceptadoEn', 'segundos', 'estrellas', 'karaoke',
                     'letras', 'sumas', 'actualizadoEn'];
       return d.keys().hasOnly(campos) && d.keys().hasAll(campos)
         && d.nombre is string && d.nombre.size() >= 1 && d.nombre.size() <= 80
         && d.version is string && d.version.size() <= 20
+        && d.terminos is int && d.terminos >= 1 && d.terminos <= 1000
+        && d.aceptadoEn is timestamp && d.aceptadoEn <= request.time + duration.value(1, 'd')
         && entero(d.segundos, 100000000)
         && entero(d.estrellas, 1000)
         && entero(d.karaoke, 100)

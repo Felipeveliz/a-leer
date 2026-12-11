@@ -126,6 +126,27 @@ no solo la forma. Funciona con el dedo en el simulador.
 La app no recopila ningún dato y no se conecta a internet.
 ```
 
+## Lo que cambia con la 1.3 (todavía sin publicar)
+
+Lo de arriba es lo publicado con la 1.2.1. Al crear la 1.3 hay que sustituir:
+
+**Cuestionario de privacidad** — deja de ser "No se recopilan datos":
+
+| Dato | Para qué | ¿Ligado a la identidad? | ¿Rastreo? |
+|---|---|---|---|
+| Nombre | Analítica | Sí | No |
+| Interacción con el producto | Analítica | Sí | No |
+
+**Descripción** — "Todo se mide y se queda en el dispositivo" y el bloque PRIVACIDAD pasan a:
+
+```
+PRIVACIDAD
+Al entrar por primera vez, la mamá, el papá o el tutor acepta los términos. Guardamos el nombre del niño, su avance y cuánto tiempo usa la app para saber cómo aprenden los niños y mejorarla. No se vende ni se usa para publicidad, y se puede pedir que se borre. No hay anuncios ni cuentas.
+```
+
+**Notas al revisor** (en inglés): explicar la pantalla de términos, que el número escrito con
+letra se contesta con dígitos ("cuarenta y siete" = 47), y qué se guarda y dónde.
+
 ## Nota: categoría Kids
 
 La app se envía en **Educación sin marcar "Made for Kids"**. Si algún día se marca como

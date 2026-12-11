@@ -3,8 +3,8 @@ import UIKit
 // MARK: - Compartir el avance (Firebase)
 //
 // Manda a Firestore el avance del niño para analizar cómo aprenden. Va SIEMPRE, desde
-// la instalación y sin interruptor (decisión de Felipe, 10 de diciembre). La app no lo
-// menciona, así que esta versión es solo para TestFlight: ver CLAUDE.md, sección 8.
+// la instalación y sin interruptor (decisión de Felipe, 10 de diciembre), pero NUNCA
+// antes de que un adulto acepte los términos (`TerminosStore`).
 //
 // Va por la API REST y no por el SDK de Firebase: son dos escrituras, y así la app
 // sigue sin dependencias externas. La seguridad está en `firebase/firestore.rules`:
@@ -33,7 +33,9 @@ final class AvanceRemoto {
 
     /// Dos niños pueden llamarse igual: lo que distingue a cada uno es este código al
     /// azar. Se crea en el primer envío y no dice nada del dispositivo.
-    private var id: String {
+    /// Se enseña en "Acerca de": es lo que un papá tiene que dar para pedir que se
+    /// borre lo de su hijo, porque el nombre puede repetirse.
+    var id: String {
         if let guardado = defaults.string(forKey: Clave.id) { return guardado }
         let letras = Array("abcdefghijklmnopqrstuvwxyz0123456789")
         let nuevo = String((0..<24).compactMap { _ in letras.randomElement() })
@@ -65,7 +67,8 @@ final class AvanceRemoto {
     /// lo repone solo y no hace falta cola.
     func envia() async {
         let nombre = PerfilStore.shared.nombre.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !enviando, !nombre.isEmpty, let configuracion else { return }
+        guard let aceptadoEn = TerminosStore.shared.fecha, TerminosStore.shared.aceptados,
+              !enviando, !nombre.isEmpty, let configuracion else { return }
         enviando = true
         defer { enviando = false }
 
@@ -76,7 +79,8 @@ final class AvanceRemoto {
             pedido.httpMethod = "POST"
             pedido.setValue("application/json", forHTTPHeaderField: "Content-Type")
             pedido.httpBody = try JSONSerialization.data(
-                withJSONObject: ["writes": escrituras(nombre: nombre, hoy: hoy, en: configuracion)])
+                withJSONObject: ["writes": escrituras(nombre: nombre, hoy: hoy,
+                                                       aceptadoEn: aceptadoEn, en: configuracion)])
             let (_, respuesta) = try await URLSession.shared.data(for: pedido)
             guard (respuesta as? HTTPURLResponse)?.statusCode == 200 else {
                 throw URLError(.badServerResponse)
@@ -89,7 +93,7 @@ final class AvanceRemoto {
 
     // MARK: Qué se manda
 
-    private func escrituras(nombre: String, hoy: String,
+    private func escrituras(nombre: String, hoy: String, aceptadoEn: Date,
                             en configuracion: Configuracion) -> [[String: Any]] {
         let log = PracticeLog.shared
         let tiempo = TiempoDeUso.shared
@@ -109,6 +113,8 @@ final class AvanceRemoto {
         var escrituras = [escritura(ruta, [
             "nombre": .texto(String(nombre.prefix(80))),
             "version": .texto("\(UpdateChecker.versionInstalada) (\(UpdateChecker.buildInstalada))"),
+            "terminos": .entero(TerminosStore.shared.versionAceptada),
+            "aceptadoEn": .fecha(aceptadoEn),
             "segundos": .entero(tiempo.total),
             "estrellas": .entero(ProgressStore.shared.totalStars),
             "karaoke": .entero(KaraokeStore.shared.paso),
@@ -153,6 +159,7 @@ private enum Valor {
     case texto(String)
     case entero(Int)
     case decimal(Double)
+    case fecha(Date)
     case mapa([String: Valor])
 
     var json: [String: Any] {
@@ -161,6 +168,7 @@ private enum Valor {
         // Los enteros de 64 bits van como texto: así los pide la API.
         case .entero(let n):  return ["integerValue": String(n)]
         case .decimal(let d): return ["doubleValue": d]
+        case .fecha(let f):   return ["timestampValue": f.ISO8601Format()]
         case .mapa(let m):    return ["mapValue": ["fields": m.mapValues(\.json)]]
         }
     }

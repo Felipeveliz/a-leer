@@ -12,6 +12,7 @@ struct AcercaDeView: View {
     @State private var fallo = false
 
     private static let privacidad = URL(string: "https://felipeveliz.github.io/a-leer/privacidad.html")
+    private static let terminos = URL(string: "https://felipeveliz.github.io/a-leer/terminos.html")
     private static let soporte = URL(string: "https://felipeveliz.github.io/a-leer/soporte.html")
 
     var body: some View {
@@ -114,8 +115,13 @@ struct AcercaDeView: View {
 
     private var enlaces: some View {
         VStack(spacing: 12) {
+            if let url = Self.terminos {
+                Link("Términos y condiciones", destination: url)
+                    .font(.kid(16))
+                    .foregroundStyle(Palette.blue)
+            }
             if let url = Self.privacidad {
-                Link("Política de privacidad", destination: url)
+                Link("Aviso de privacidad", destination: url)
                     .font(.kid(16))
                     .foregroundStyle(Palette.blue)
             }
@@ -124,6 +130,14 @@ struct AcercaDeView: View {
                     .font(.kid(16))
                     .foregroundStyle(Palette.blue)
             }
+            VStack(spacing: 2) {
+                Text("Código para pedir que se borren sus datos")
+                Text(AvanceRemoto.shared.id)
+                    .monospaced()
+                    .textSelection(.enabled)
+            }
+            .font(.kid(12, .semibold))
+            .foregroundStyle(Palette.gray)
             CreditoDeAutor()
                 .padding(.top, 4)
         }

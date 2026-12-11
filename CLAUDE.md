@@ -320,8 +320,12 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
   `MatematicasView`. Solo sale del dispositivo por `AvanceRemoto`.
 - **`TiempoDeUso`** — segundos con la app en pantalla por día (`aprende.tiempo.dias`). Lo
   arranca y lo para `AprendeApp` según `scenePhase`.
+- **`TerminosStore` + `TerminosView`** — la puerta de entrada: `AprendeApp` no enseña nada
+  más hasta que un adulto acepta. `versionVigente` se sube cuando cambia **qué** se guarda o
+  para qué, y vuelve a pedirlo a todos.
 - **`AvanceRemoto`** — manda el avance a Firestore, proyecto **`aprende-avance`**, propio
-  de esta app. **Siempre, desde la instalación y sin interruptor** (sección 5).
+  de esta app. **Siempre y sin interruptor, pero nunca antes de aceptar los términos**
+  (sección 5); las reglas rechazan un documento sin `terminos` y `aceptadoEn`.
   Escribe `ninos/{id}` (cómo va hoy) y `ninos/{id}/dias/{yyyy-MM-dd}` (qué hizo ese día y la
   foto de sus letras) cada vez que la app pasa al fondo. Siempre manda el
   estado completo, así que un envío perdido lo repone el siguiente y no hay cola. El `id`
@@ -423,6 +427,7 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
 │   └── render_glyphs.swift     Revisión visual de los trazos
 ├── firebase/                   Reglas y configuración de Firestore (aprende-avance)
 ├── privacidad.html             Política de privacidad (la pide App Store Connect)
+├── terminos.html               Términos que se aceptan al entrar
 ├── soporte.html                Página de soporte (la pide App Store Connect)
 ├── AppStoreMetadata/
 │   ├── es-MX.md                Copy de la ficha, respuestas de los cuestionarios
@@ -451,6 +456,7 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
         ├── FeedbackService.swift   Envíos anónimos, con cola local
         ├── DriveFeedbackClient.swift  Subida a Google Drive
         ├── DriveCredentials.sample.swift  Plantilla; la real está fuera de git
+        ├── TerminosStore.swift     Qué versión de los términos se aceptó y cuándo
         ├── TiempoDeUso.swift       Segundos en pantalla por día
         ├── AvanceRemoto.swift      Envío del avance a Firestore (siempre)
         ├── Karaoke.swift           Versos, tiempos y pasos de la canción
@@ -463,6 +469,7 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
         ├── Assets.xcassets/       AppIcon (1024) y AccentColor
         └── Views/
             ├── HomeView.swift          Raíz de navegación (4 módulos) + primer arranque
+            ├── TerminosView.swift      Aceptación de un adulto; sin ella no se entra
             ├── CapturaNombreView.swift Captura de nombre y mano (teclado de un adulto)
             ├── EspanolMenuView.swift
             ├── SilabasView.swift       Sílaba aleatoria
@@ -582,10 +589,13 @@ No "arreglar" nada de esto sin consultarlo con Felipe:
   la "l" y la "I" de Irma son la misma barra vertical y el adulto no sabe cuál mira.
 - **El avance de cada niño se comparte siempre** (Felipe, 10 de diciembre: *"eso es
   mandatorio, no se lo íbamos a preguntar al usuario, ya va default desde la
-  instalación"*). Sin interruptor, y **la app no lo menciona**: ni dice que se guarda
-  información ni dice que no (también de ese día). Eso vale para TestFlight, donde el
-  único tester es él; publicarla así está en la sección 8. El **feedback sigue siendo
-  anónimo**.
+  instalación"*). Sin interruptor: no volver a proponerlo como opcional.
+- **Términos y condiciones antes que nada** (Felipe, mismo día; sustituye a "que la app no
+  lo mencione"). Sin aceptar no se entra, y les sale **a todos** al llegar a la 1.3, también
+  a quien ya la tenía, porque se le había prometido que nada salía del dispositivo. Qué se
+  guarda va escrito **en la pantalla**, no solo en el enlace, y se acepta con el candado de
+  adulto (`RetoDeAdulto`) para que no lo haga el niño. "Acerca de" enseña el código del niño,
+  que es lo que un papá da para pedir el borrado. El **feedback sigue siendo anónimo**.
 - **Las propinas se cobran en pesos** (10 / 25 / 50 / 100 MXN): Toss cobra en dólares y
   esto es México. No desbloquean nada y la pantalla lo dice. En los otros 17 países
   queda la conversión automática de Apple hasta que se ajuste país por país.
@@ -913,7 +923,7 @@ Lo aprendido antes, que sigue valiendo:
 
 ### 1.3: solo en TestFlight
 
-La **1.3 (18)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
+La **1.3 (19)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
 el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
 contra la base real (escribir bien, y 403 al leer, listar, borrar o mandar campos de más).
 Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los tests
@@ -927,19 +937,19 @@ Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los
 - [ ] Usar la app en el iPhone, salir de ella y ver que
       `python3 scripts/avance.py` lo enseñe.
 - [ ] La letra descargada es la de Nat King Cole; confirmar que DENIS canta la misma.
-- [ ] **No publicar la 1.3 en la App Store sin resolver el permiso de los papás.** Enviaría
-      el nombre y la actividad de niños pequeños de 18 países sin pedirlo, y a quien ya la
-      tiene le prometimos lo contrario (`privacidad.html`, que además se abre desde "Acerca
-      de"). Hace falta al menos decirlo en la app y en esa página. Apple exige consentimiento
-      (guideline 5.1) y las leyes de datos de menores, el de los padres. En TestFlight no
-      hay problema: el único tester es Felipe.
-- [ ] **También antes de publicarla**: decidir si el Karaoke sale ahí (letra
-      ajena y YouTube dentro de una app de niños); cambiar en App Store Connect las
-      respuestas de privacidad, que **dejan de ser "Data Not Collected"** (nombre y
-      actividad, ligados al niño, sin rastreo; `PrivacyInfo.xcprivacy` ya lo declara);
-      decidir cómo pide un papá que se borre lo enviado; y poner al día `privacidad.html`,
-      `soporte.html` y la ficha, que hoy dicen que solo se usa internet en dos momentos y
-      que hay una sola oración.
+- [ ] Términos en el iPhone: que salgan al actualizar, que los enlaces abran y que al
+      aceptar se entre.
+- [ ] **Antes de publicar la 1.3 en la App Store**:
+  - Cambiar las respuestas de privacidad, que **dejan de ser "Data Not Collected"**, la
+    descripción, las novedades y las notas del revisor. Lo que hay que poner está en
+    `AppStoreMetadata/es-MX.md`, "Lo que cambia con la 1.3".
+  - Decidir si el Karaoke sale ahí (letra ajena y YouTube dentro de una app de niños).
+  - Que un abogado lea `terminos.html` y `privacidad.html`, o dejar España fuera: ahí la ley
+    es más estricta con datos de niños.
+  - Riesgo conocido: Apple puede objetar que sin aceptar no se pueda usar la app (guideline
+    5.1.1). La salida sería dejar entrar sin enviar nada.
+- [ ] Si un papá pide borrar: buscar su código en la consola de Firebase y borrar
+      `ninos/{código}` **con su subcolección `dias`** (borrar solo el documento la deja).
 
 ### Pendientes del deploy
 - [x] Disponibilidad confirmada el 24 de noviembre por la API: **18 territorios

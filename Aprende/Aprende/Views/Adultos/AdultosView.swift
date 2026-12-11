@@ -138,7 +138,7 @@ struct FilaDeAdulto: View {
 private struct PuertaDeAdulto: View {
     let alEntrar: () -> Void
 
-    @State private var reto = Reto.aleatorio()
+    @State private var reto = RetoDeAdulto.aleatorio()
     @State private var texto = ""
     @State private var fallo = false
     @FocusState private var tecleando: Bool
@@ -184,41 +184,47 @@ private struct PuertaDeAdulto: View {
     }
 
     private func comprueba() {
-        if Int(texto.trimmingCharacters(in: .whitespaces)) == reto.valor {
+        if reto.acierta(texto) {
             tecleando = false
             alEntrar()
         } else {
             withAnimation { fallo = true }
             texto = ""
             // Otro reto en cada fallo: así no se acierta por insistencia.
-            reto = Reto.aleatorio(distintoDe: reto)
+            reto = RetoDeAdulto.aleatorio(distintoDe: reto)
         }
     }
+}
 
-    /// Un número de dos cifras escrito con letra. Van escritos a mano y no
-    /// generados: una app que deletrea números en español necesita reglas
-    /// (dieciséis, veintidós, treinta y uno…) y aquí no hace falta ninguna.
-    fileprivate struct Reto: Equatable {
-        let palabras: String
-        let valor: Int
+// MARK: - El reto
 
-        static let todos: [Reto] = [
-            Reto(palabras: "cuarenta y siete", valor: 47),
-            Reto(palabras: "treinta y dos", valor: 32),
-            Reto(palabras: "sesenta y ocho", valor: 68),
-            Reto(palabras: "veintitrés", valor: 23),
-            Reto(palabras: "setenta y cinco", valor: 75),
-            Reto(palabras: "cincuenta y uno", valor: 51),
-            Reto(palabras: "ochenta y nueve", valor: 89),
-            Reto(palabras: "noventa y cuatro", valor: 94),
-            Reto(palabras: "dieciséis", valor: 16),
-            Reto(palabras: "cuarenta y tres", valor: 43)
-        ]
+/// Un número de dos cifras escrito con letra. Van escritos a mano y no
+/// generados: una app que deletrea números en español necesita reglas
+/// (dieciséis, veintidós, treinta y uno…) y aquí no hace falta ninguna.
+struct RetoDeAdulto: Equatable {
+    let palabras: String
+    let valor: Int
 
-        static func aleatorio(distintoDe anterior: Reto? = nil) -> Reto {
-            let posibles = todos.filter { $0 != anterior }
-            return posibles.randomElement() ?? Reto(palabras: "cuarenta y siete", valor: 47)
-        }
+    func acierta(_ texto: String) -> Bool {
+        Int(texto.trimmingCharacters(in: .whitespaces)) == valor
+    }
+
+    static let todos: [RetoDeAdulto] = [
+        RetoDeAdulto(palabras: "cuarenta y siete", valor: 47),
+        RetoDeAdulto(palabras: "treinta y dos", valor: 32),
+        RetoDeAdulto(palabras: "sesenta y ocho", valor: 68),
+        RetoDeAdulto(palabras: "veintitrés", valor: 23),
+        RetoDeAdulto(palabras: "setenta y cinco", valor: 75),
+        RetoDeAdulto(palabras: "cincuenta y uno", valor: 51),
+        RetoDeAdulto(palabras: "ochenta y nueve", valor: 89),
+        RetoDeAdulto(palabras: "noventa y cuatro", valor: 94),
+        RetoDeAdulto(palabras: "dieciséis", valor: 16),
+        RetoDeAdulto(palabras: "cuarenta y tres", valor: 43)
+    ]
+
+    static func aleatorio(distintoDe anterior: RetoDeAdulto? = nil) -> RetoDeAdulto {
+        let posibles = todos.filter { $0 != anterior }
+        return posibles.randomElement() ?? RetoDeAdulto(palabras: "cuarenta y siete", valor: 47)
     }
 }
 
