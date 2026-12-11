@@ -46,6 +46,9 @@ struct AdultosView: View {
             }
             .buttonStyle(PressDownButtonStyle())
 
+            // Oculto para todos (Felipe, 10 de diciembre): ajustar los tiempos es trabajo
+            // nuestro, no del papá. Queda en DEBUG como herramienta.
+            #if DEBUG
             NavigationLink {
                 AjusteKaraokeView()
             } label: {
@@ -54,6 +57,7 @@ struct AdultosView: View {
                              color: Palette.green)
             }
             .buttonStyle(PressDownButtonStyle())
+            #endif
 
             NavigationLink {
                 AcercaDeView()

@@ -482,7 +482,7 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
             ├── Adultos/
             │   ├── AdultosView.swift       Puerta de adulto + menú
             │   ├── EstadisticasView.swift  Cómo va el niño
-            │   ├── AjusteKaraokeView.swift Corregir cuándo empieza cada pedacito
+            │   ├── AjusteKaraokeView.swift Corregir tiempos del karaoke (solo DEBUG, oculto)
             │   ├── AcercaDeView.swift      Versión y buscar actualizaciones
             │   ├── CafeView.swift          Propinas
             │   └── IdeaView.swift          Envíame una idea
@@ -925,7 +925,7 @@ Lo aprendido antes, que sigue valiendo:
 
 ### 1.3: solo en TestFlight
 
-La **1.3 (23)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
+La **1.3 (24)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
 el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
 contra la base real (escribir bien, y 403 al leer, listar, borrar o mandar campos de más).
 Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los tests
@@ -935,7 +935,7 @@ Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los
       "¡Ya me la sé!".
 - [ ] **Los tiempos son un borrador**: los sacó Gemini oyendo el video y salieron demasiado
       parejos. Felipe oyó la primera palabra del 2 y del 3 al final del anterior; desde la
-      build 23 todo va 0.65 s antes (`Karaoke.anticipo`), a ojo y sin haberlo oído. Se corrigen en Métricas de aprendizaje › Ajustar el karaoke. Cuando queden
+      build 23 todo va 0.65 s antes (`Karaoke.anticipo`), a ojo y sin haberlo oído. Se corrigen en código; la pantalla de ajuste está oculta (Felipe) y solo existe en DEBUG. Cuando queden
       bien, pasarlos a `Karaoke.secciones`.
 - [ ] Usar la app en el iPhone, salir de ella y ver que
       `python3 scripts/avance.py` lo enseñe.

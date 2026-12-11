@@ -41,7 +41,13 @@ final class KaraokeStore: ObservableObject {
         let defaults = UserDefaults.standard
         paso = min(max(defaults.integer(forKey: Clave.paso), 0), Karaoke.pasos.count)
 
+        // Fuera de DEBUG la pantalla de ajuste no existe: un ajuste viejo se quedaría
+        // descuadrando la canción sin que nadie pudiera quitarlo.
+        #if DEBUG
         let guardados = defaults.array(forKey: Clave.ajustes) as? [Double] ?? []
+        #else
+        let guardados: [Double] = []
+        #endif
         let validos = guardados.count == Karaoke.bloques.count
             ? guardados : Array(repeating: 0, count: Karaoke.bloques.count)
         ajustes = validos
