@@ -2,8 +2,8 @@ import SwiftUI
 
 // MARK: - Términos y condiciones
 //
-// Lo primero que se ve. Qué se guarda va escrito AQUÍ y no solo en el enlace: una
-// autorización que nadie leyó no autoriza nada. El número escrito con letra es el
+// Lo primero que se ve, y corto a propósito: un texto, un número y un botón. Qué se
+// guarda va escrito AQUÍ; los textos largos están enlazados en "Acerca de". El número escrito con letra es el
 // mismo candado de "Métricas de aprendizaje", para que no acepte el niño.
 
 struct TerminosView: View {
@@ -11,9 +11,6 @@ struct TerminosView: View {
     @State private var texto = ""
     @State private var fallo = false
     @FocusState private var tecleando: Bool
-
-    private static let terminos = URL(string: "https://felipeveliz.github.io/a-leer/terminos.html")
-    private static let privacidad = URL(string: "https://felipeveliz.github.io/a-leer/privacidad.html")
 
     var body: some View {
         ScreenScaffold {
@@ -28,15 +25,6 @@ struct TerminosView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                VStack(spacing: 10) {
-                    if let url = Self.terminos { Link("Términos y condiciones", destination: url) }
-                    if let url = Self.privacidad { Link("Aviso de privacidad", destination: url) }
-                }
-                .font(.kid(16))
-                .foregroundStyle(Palette.blue)
-            }
-
-            Card {
                 VStack(spacing: 6) {
                     HintText(text: "Para aceptar, escribe con números:")
                     Text(reto.palabras)
@@ -67,9 +55,8 @@ struct TerminosView: View {
                         .foregroundStyle(Palette.coral)
                 }
 
-                BigButton(title: "Soy su mamá, papá o tutor y acepto", color: Palette.green,
+                BigButton(title: "Acepto", color: Palette.green,
                           isEnabled: !texto.isEmpty) { acepta() }
-                    .multilineTextAlignment(.center)
             }
         }
     }

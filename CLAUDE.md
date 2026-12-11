@@ -593,7 +593,9 @@ No "arreglar" nada de esto sin consultarlo con Felipe:
 - **Términos y condiciones antes que nada** (Felipe, mismo día; sustituye a "que la app no
   lo mencione"). Sin aceptar no se entra, y les sale **a todos** al llegar a la 1.3, también
   a quien ya la tenía, porque se le había prometido que nada salía del dispositivo. Qué se
-  guarda va escrito **en la pantalla**, no solo en el enlace, y se acepta con el candado de
+  guarda va escrito **en la pantalla**, que es corta a propósito (Felipe: "no lo quiero tan
+  burocrático, es algo rápido"): un texto, un número y "Acepto". Los términos y el aviso de
+  privacidad se abren desde "Acerca de", no desde ahí. Se acepta con el candado de
   adulto (`RetoDeAdulto`) para que no lo haga el niño. "Acerca de" enseña el código del niño,
   que es lo que un papá da para pedir el borrado. El **feedback sigue siendo anónimo**.
 - **Las propinas se cobran en pesos** (10 / 25 / 50 / 100 MXN): Toss cobra en dólares y
@@ -923,7 +925,7 @@ Lo aprendido antes, que sigue valiendo:
 
 ### 1.3: solo en TestFlight
 
-La **1.3 (19)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
+La **1.3 (20)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
 el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
 contra la base real (escribir bien, y 403 al leer, listar, borrar o mandar campos de más).
 Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los tests
@@ -937,8 +939,7 @@ Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los
 - [ ] Usar la app en el iPhone, salir de ella y ver que
       `python3 scripts/avance.py` lo enseñe.
 - [ ] La letra descargada es la de Nat King Cole; confirmar que DENIS canta la misma.
-- [ ] Términos en el iPhone: que salgan al actualizar, que los enlaces abran y que al
-      aceptar se entre.
+- [ ] Términos en el iPhone: que salgan al actualizar y que al aceptar se entre.
 - [ ] **Antes de publicar la 1.3 en la App Store**:
   - Cambiar las respuestas de privacidad, que **dejan de ser "Data Not Collected"**, la
     descripción, las novedades y las notas del revisor. Lo que hay que poner está en
