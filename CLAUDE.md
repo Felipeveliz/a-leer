@@ -925,7 +925,7 @@ Lo aprendido antes, que sigue valiendo:
 
 ### 1.3: solo en TestFlight
 
-La **1.3 (20)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
+La **1.3 (21)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
 el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
 contra la base real (escribir bien, y 403 al leer, listar, borrar o mandar campos de más).
 Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los tests

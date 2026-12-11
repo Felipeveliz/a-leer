@@ -19,11 +19,7 @@ struct TerminosView: View {
                          color: Palette.purple)
 
             Card {
-                Text("Para saber cómo aprenden los niños y mejorar la app, guardamos el nombre del niño, su avance en letras, números y sumas, y cuánto tiempo usa la app. Estos datos que recopilamos tienen un uso exclusivo en métricas que nos ayudan a mejorar la aplicación Aprende.")
-                    .font(.kid(18, .semibold))
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                TextoJustificado(texto: "Para saber cómo aprenden los niños y mejorar la app, guardamos el nombre del niño, su avance en letras, números y sumas, y cuánto tiempo usa la app. Estos datos que recopilamos tienen un uso exclusivo en métricas que nos ayudan a mejorar la aplicación Aprende.")
 
                 VStack(spacing: 6) {
                     HintText(text: "Para aceptar, escribe con números:")
@@ -70,6 +66,37 @@ struct TerminosView: View {
             fallo = true
             reto = RetoDeAdulto.aleatorio(distintoDe: reto)
         }
+    }
+}
+
+/// Un párrafo justificado. Va con `UILabel` porque `Text` de SwiftUI solo alinea a la
+/// izquierda, al centro o a la derecha.
+private struct TextoJustificado: UIViewRepresentable {
+    let texto: String
+
+    func makeUIView(context: Context) -> UILabel {
+        let etiqueta = UILabel()
+        etiqueta.numberOfLines = 0
+        etiqueta.textAlignment = .justified
+        etiqueta.textColor = UIColor(Palette.ink)
+        // La misma letra que `.kid(18, .semibold)`.
+        let base = UIFont.systemFont(ofSize: 18, weight: .semibold)
+        etiqueta.font = base.fontDescriptor.withDesign(.rounded)
+            .map { UIFont(descriptor: $0, size: 18) } ?? base
+        return etiqueta
+    }
+
+    func updateUIView(_ etiqueta: UILabel, context: Context) {
+        etiqueta.text = texto
+    }
+
+    /// Todo el ancho disponible y el alto que pida el texto: sin esto, `UILabel`
+    /// reclama un solo renglón larguísimo.
+    func sizeThatFits(_ propuesta: ProposedViewSize, uiView: UILabel,
+                      context: Context) -> CGSize? {
+        guard let ancho = propuesta.width, ancho > 0, ancho.isFinite else { return nil }
+        let alto = uiView.sizeThatFits(CGSize(width: ancho, height: .greatestFiniteMagnitude)).height
+        return CGSize(width: ancho, height: ceil(alto))
     }
 }
 
