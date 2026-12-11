@@ -78,7 +78,7 @@ private struct PorPedacitos: View {
             BotonesDeMusica(player: player) { toca(paso) }
             BigButton(title: "⭐️ ¡Ya me la sé!", color: Palette.purple,
                       isEnabled: player.estado == .listo) { avanza() }
-            tira(paso)
+            tira
         } else {
             Card {
                 Text("🎉").font(.system(size: 80))
@@ -113,31 +113,55 @@ private struct PorPedacitos: View {
         if let paso { toca(paso) } else { player.pausa() }
     }
 
-    /// Los nueve pedacitos, para volver a cualquiera.
-    private func tira(_ paso: PasoKaraoke) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 54), spacing: 10)], spacing: 10) {
-            ForEach(0..<Karaoke.bloquesDePractica, id: \.self) { i in
-                let renglon = Karaoke.versos[Karaoke.bloques[i].versos.lowerBound].renglon
+    /// Un botón por paso, en el orden en que se aprende: 1 · 2 · 1 2 · 3 · 1 2 3…
+    /// Los grupos también se tocan directo, sin tener que pasar por "¡Ya me la sé!".
+    private var tira: some View {
+        FlujoDePalabras(separacionH: 10, separacionV: 10) {
+            ForEach(Karaoke.pasos.indices, id: \.self) { i in
                 Button {
-                    guard let indice = Karaoke.pasos.firstIndex(where: { $0.bloques == i...i })
-                    else { return }
-                    store.paso = indice
-                    toca(Karaoke.pasos[indice])
+                    store.paso = i
+                    toca(Karaoke.pasos[i])
                 } label: {
-                    VStack(spacing: 2) {
-                        Text(Karaoke.emojis[renglon]).font(.system(size: 24))
-                        Text("\(i + 1)").font(.kid(13)).foregroundStyle(Palette.ink)
-                    }
-                    .frame(width: 54, height: 58)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(paso.bloques.contains(i) ? Palette.yellow : Palette.card)
-                    )
+                    BotonDePaso(paso: Karaoke.pasos[i], elegido: i == store.paso)
                 }
                 .buttonStyle(PressDownButtonStyle())
-                .accessibilityLabel("Pedacito \(i + 1)")
             }
         }
+    }
+}
+
+/// El dibujo del verso si es un pedacito suelto; todos sus números si es un grupo.
+private struct BotonDePaso: View {
+    let paso: PasoKaraoke
+    let elegido: Bool
+
+    private var numeros: String {
+        paso.bloques.map { "\($0 + 1)" }.joined(separator: " ")
+    }
+
+    private var emoji: String {
+        if paso.esJuntos { return "🎶" }
+        let primero = Karaoke.bloques[paso.bloques.lowerBound].versos.lowerBound
+        return Karaoke.emojis[Karaoke.versos[primero].renglon]
+    }
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(emoji).font(.system(size: 24))
+            Text(numeros).font(.kid(15)).foregroundStyle(Palette.ink)
+        }
+        .padding(.horizontal, 12)
+        .frame(minWidth: 54)
+        .frame(height: 58)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(elegido ? Palette.yellow : Palette.card)
+        )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(paso.esJuntos
+            ? "Juntos, del 1 al \(paso.bloques.upperBound + 1)"
+            : "Pedacito \(numeros)")
+        .accessibilityAddTraits(elegido ? .isSelected : [])
     }
 }
 

@@ -547,6 +547,8 @@ No "arreglar" nada de esto sin consultarlo con Felipe:
   Happiest Christmas Tree" en la grabación de **DENIS** (3:35). Casi todas las demás
   duran unos 2 minutos y no coinciden con lo que suena en clase. Un pedacito se repite
   solo hasta que el niño dice "¡Ya me la sé!", y luego se canta junto con los anteriores.
+  Cada paso tiene además su botón, en ese orden (1 · 2 · 1 2 · 3 · 1 2 3…): Felipe quiere
+  elegir a mano tanto el pedacito suelto como el grupo.
   Sin estrellas ni calificación: la app no puede saber si cantó bien.
 - **La letra de la canción no entra al repo** (es público y tiene derechos): la app la baja
   de LRCLIB. El audio tampoco se copia: suena en el reproductor de YouTube, **visible**,
@@ -925,7 +927,7 @@ Lo aprendido antes, que sigue valiendo:
 
 ### 1.3: solo en TestFlight
 
-La **1.3 (24)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
+La **1.3 (25)** está en TestFlight desde el 10 de diciembre: Karaoke, nueve oraciones más,
 el avance a Firestore y el tiempo en la app. Las reglas de Firestore sí se comprobaron
 contra la base real (escribir bien, y 403 al leer, listar, borrar o mandar campos de más).
 Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los tests

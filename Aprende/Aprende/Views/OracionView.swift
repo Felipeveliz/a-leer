@@ -212,7 +212,7 @@ struct OracionView: View {
 /// Reparte las palabras en los renglones que hagan falta **sin partir ninguna** y
 /// centrando cada renglón. Hace lo que un `HStack` no puede (bajar de renglón) y lo
 /// que un `Text` corrido tampoco (dejar cada palabra tocable por separado).
-private struct FlujoDePalabras: Layout {
+struct FlujoDePalabras: Layout {
 
     var separacionH: CGFloat = 2
     var separacionV: CGFloat = 4
