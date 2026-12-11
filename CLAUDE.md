@@ -280,7 +280,7 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
   sílabas, palabras, oración, sumas, orden de dificultad de Escribe. No hay backend,
   ni archivos de datos, ni red.
 - **`Hoja`** — el contenido viene de las hojas que Eliab trae de la escuela. Cada
-  sílaba, palabra y palabra de la oración lleva un `Set<Hoja>`, **no una sola hoja**:
+  sílaba, palabra y oración lleva un `Set<Hoja>`, **no una sola hoja**:
   "pelota" y "rata" vienen en la 2 y en la 3, y si fuera una sola, al marcar solo la
   hoja 3 faltarían palabras que sí están en su hoja. La hoja 1 se perdió.
 - **`HojaStore`** — singleton con las hojas marcadas, guardado en `UserDefaults`
@@ -333,8 +333,14 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
   los envíos de otro—, y **ningún identificador estable** en el JSON (ni id de
   dispositivo, ni nombre, ni cuenta). Eso es lo que sostiene el "Data Not Collected" de
   la ficha por la excepción de formularios de feedback de Apple.
-- **`UpdateChecker`** — la **única llamada de red** de la app: pregunta al iTunes Lookup
-  qué versión está publicada. No manda nada del niño ni del dispositivo.
+- **`Karaoke` + `KaraokeStore` + `KaraokePlayer`** — el módulo Karaoke. `Karaoke` tiene los
+  tiempos de cada verso y los agrupa en bloques (los "pedacitos"); `KaraokeStore` guarda
+  el paso en que va el niño, los ajustes de tiempo del adulto y la letra ya descargada
+  (`aprende.karaoke.*`); `KaraokePlayer` es dueño del `WKWebView` con el reproductor
+  incrustado de YouTube. El bucle de un pedacito corre **en JavaScript**, no en Swift:
+  desde Swift llegaría tarde y se oiría el principio del verso siguiente.
+- **`UpdateChecker`** — la única llamada de red que se hace **sola** al abrir la app:
+  pregunta al iTunes Lookup qué versión está publicada. No manda nada del niño ni del dispositivo.
 - **`UpdateGate` + `ActualizaView`** — el candado de versión: si Apple contesta que hay
   una versión más nueva publicada, tapa la app entera hasta que el adulto actualiza.
   Vive en `AprendeApp` (no dentro de una pantalla) para que no se pueda esquivar
@@ -415,23 +421,29 @@ No hay ViewModels ni capa de servicios: es una app de vistas con estado local
         ├── FeedbackService.swift   Envíos anónimos, con cola local
         ├── DriveFeedbackClient.swift  Subida a Google Drive
         ├── DriveCredentials.sample.swift  Plantilla; la real está fuera de git
+        ├── Karaoke.swift           Versos, tiempos y pasos de la canción
+        ├── KaraokeStore.swift      Paso, ajustes y letra descargada
+        ├── KaraokePlayer.swift     Reproductor de YouTube (WKWebView)
         ├── QAShortcut.swift        Atajo de QA (solo DEBUG)
         ├── GlyphText.swift         Palabra dibujada con los trazos del glifo
         ├── PrivacyInfo.xcprivacy  Manifiesto de privacidad (UserDefaults, CA92.1)
         ├── Theme.swift            Paleta y componentes compartidos
         ├── Assets.xcassets/       AppIcon (1024) y AccentColor
         └── Views/
-            ├── HomeView.swift          Raíz de navegación (3 módulos) + primer arranque
+            ├── HomeView.swift          Raíz de navegación (4 módulos) + primer arranque
             ├── CapturaNombreView.swift Captura de nombre y mano (teclado de un adulto)
             ├── EspanolMenuView.swift
             ├── SilabasView.swift       Sílaba aleatoria
             ├── PalabrasView.swift      Palabra aleatoria + separar sílabas
-            ├── OracionView.swift       Sílabas / palabras / oración completa
+            ├── OracionView.swift       10 oraciones: sílabas / palabras / completa
             ├── MatematicasView.swift   Sumas con 5 opciones
+            ├── Karaoke/
+            │   └── KaraokeView.swift       Por pedacitos y canción completa
             ├── ActualizaView.swift     Pantalla del candado de versión
             ├── Adultos/
             │   ├── AdultosView.swift       Puerta de adulto + menú
             │   ├── EstadisticasView.swift  Cómo va el niño
+            │   ├── AjusteKaraokeView.swift Corregir cuándo empieza cada pedacito
             │   ├── AcercaDeView.swift      Versión y buscar actualizaciones
             │   ├── CafeView.swift          Propinas
             │   └── IdeaView.swift          Envíame una idea
@@ -486,10 +498,20 @@ No "arreglar" nada de esto sin consultarlo con Felipe:
   igual las tiene: las de descomponer sus propias palabras. Lo hace `AppData.silabas(en:)`
   y por eso Sílabas nunca se queda vacía. Las derivadas van en minúscula y sin repetir:
   en sílabas se lee el sonido, y las mayúsculas se practican en las palabras.
-- **La hoja 3 no trae oración.** Si se marca sola, "Leer una oración" enseña la de la
-  hoja 2, **sin avisar**: quien entra viene a leer una oración, no a que le expliquen de
-  dónde salió. El aviso amarillo que lo explicaba se quitó porque Felipe lo leyó tres
-  veces como un error de la app, con razón.
+- **Las oraciones son 10: una de la hoja 2 y nueve armadas con las palabras de las hojas**
+  (Felipe, 10 de diciembre). Cada oración es de una sola hoja, así que las dos tienen las
+  suyas y ya no hay respaldo. Usan 30 de las 36 palabras (faltan loma, remo, ruta, mala,
+  mole y muela). Los enlaces se eligieron con letras que el niño ya lee: es "atole **y**
+  nata" y no "**con** nata" porque la c fuerte todavía no la ha visto. "Otra oración" va en
+  orden, no al azar, para que salgan todas.
+- **Karaoke: una sola canción, la de la maestra de Eliab** (10 de diciembre): "I'm the
+  Happiest Christmas Tree" en la grabación de **DENIS** (3:35). Casi todas las demás
+  duran unos 2 minutos y no coinciden con lo que suena en clase. Un pedacito se repite
+  solo hasta que el niño dice "¡Ya me la sé!", y luego se canta junto con los anteriores.
+  Sin estrellas ni calificación: la app no puede saber si cantó bien.
+- **La letra de la canción no entra al repo** (es público y tiene derechos): la app la baja
+  de LRCLIB. El audio tampoco se copia: suena en el reproductor de YouTube, **visible**,
+  como piden sus reglas.
 - **El nombre lo captura un adulto, una vez.** "Escribir mi nombre" (en Escribe) enseña
   a trazar el nombre del niño: primero cada parte (nombre y apellidos), luego el nombre
   completo, con el mismo flujo de 3 fases de las palabras. La app no puede adivinar el
@@ -538,8 +560,9 @@ No "arreglar" nada de esto sin consultarlo con Felipe:
   porque la app vive sin internet— y el botón lleva directo a la ficha. Ojo para el
   futuro: si alguna versión sube el iOS mínimo, quien no pueda instalarla se queda con
   la app bloqueada para siempre.
-- **Sin cuentas y sin analítica. Red: una sola llamada**, la de buscar actualizaciones
-  (iTunes Lookup), más la subida del feedback cuando el adulto escribe uno. Lo único que
+- **Sin cuentas y sin analítica. Red:** buscar actualizaciones (iTunes Lookup), subir el
+  feedback cuando el adulto escribe uno y, solo al entrar al Karaoke, el video de YouTube
+  y la letra (LRCLIB). Lo único que
   persiste es `UserDefaults`.
 - **Solo en países hispanohablantes** (decisión de Felipe, 22 de noviembre): los 18
   territorios de habla hispana con App Store propia. Cuba y Guinea Ecuatorial no están
@@ -726,8 +749,8 @@ mira.
       con `render_glyphs.swift` y probado en el simulador el 22 de noviembre.
 - [ ] **Letras de nombres catalanes** (Ò, À, È, ç, ï): hoy se saltan y `CapturaNombreView`
       avisa al adulto. Decidir con Felipe si se añaden (la app también sale en España).
-- [ ] **Faltan las páginas de sílabas y oración de la hoja 3**, si existen. Hoy la hoja 3
-      solo tiene las 20 palabras de "Lectura de palabras".
+- [ ] **Faltan las páginas de sílabas y oración de la hoja 3**, si existen. Sus cinco
+      oraciones de hoy se armaron aquí con sus palabras, no vienen de la escuela.
 - [ ] Zona de adultos: reiniciar el progreso, ver qué ha hecho.
 - [ ] Accesibilidad: los botones son puro emoji sin `accessibilityLabel` y las fuentes
       son de tamaño fijo (ignoran Dynamic Type).
@@ -853,12 +876,28 @@ Lo aprendido antes, que sigue valiendo:
   nombre 30, subtítulo 30, texto promocional 170, descripción 4000, palabras clave 100,
   novedades 4000.
 
+### 1.3: solo en TestFlight
+
+La **1.3 (15)** está en TestFlight desde el 10 de diciembre: Karaoke y nueve oraciones más.
+Felipe pidió **solo compilar y subir**, así que nadie la ha visto correr y los tests
+(`Models.swift` cambió) compilan pero **no se corrieron**.
+
+- [ ] Karaoke en el iPhone: que el video abra y suene, que el pedacito se repita, la 🐢 y
+      "¡Ya me la sé!".
+- [ ] **Los tiempos son un borrador**: los sacó Gemini oyendo el video y salieron demasiado
+      parejos. Se corrigen en Métricas de aprendizaje › Ajustar el karaoke. Cuando queden
+      bien, pasarlos a `Karaoke.secciones`.
+- [ ] La letra descargada es la de Nat King Cole; confirmar que DENIS canta la misma.
+- [ ] **Antes de publicar la 1.3 en la App Store**: decidir si el Karaoke sale ahí (letra
+      ajena y YouTube dentro de una app de niños) y poner al día `privacidad.html`,
+      `soporte.html` y la ficha, que hoy dicen que solo se usa internet en dos momentos y
+      que hay una sola oración.
+
 ### Pendientes del deploy
 - [x] Disponibilidad confirmada el 24 de noviembre por la API: **18 territorios
       disponibles**, los 18 que se eligieron. Ya no hay nada "en proceso".
 - [x] La **1.2 (12)** quedó publicada (`READY_FOR_SALE`).
-- [ ] Seguir la revisión de la **1.2.1 (13)**, enviada el 25 de noviembre con salida
-      automática: arregla el envío de ideas, que se había quedado sin subir a Drive al
+- [x] La **1.2.1 (13)** quedó publicada (`READY_FOR_SALE`): arregla el envío de ideas, que se había quedado sin subir a Drive al
       revocarse el token OAuth compartido con Toss y Karol.
 - [ ] De los nueve pedidos, el **8** (demo del trazo en cada error) se revisó en código
       pero **no se vio fallar en pantalla**: el trazo sintético caía fuera del lienzo

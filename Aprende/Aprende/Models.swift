@@ -3,7 +3,7 @@ import Foundation
 // MARK: - Modelos del repositorio de aprendizaje
 //
 // El contenido viene de las hojas que Eliab trae de la escuela. Cada sílaba,
-// palabra y palabra de la oración sabe en qué hojas aparece, y el niño elige
+// palabra y oración sabe en qué hojas aparece, y el niño elige
 // en pantalla con cuáles quiere practicar. La hoja 1 se perdió.
 //
 // Una palabra puede estar en VARIAS hojas ("pelota" y "rata" vienen en la 2 y
@@ -33,11 +33,24 @@ struct Palabra: Identifiable, Hashable {
     var id: String { texto }
 }
 
-struct PalabraOracion: Identifiable, Hashable {
-    let texto: String
+struct PalabraOracion: Hashable {
     let silabas: [String]
-    var hojas: Set<Hoja> = [.dos]
-    var id: String { texto }
+    var texto: String { silabas.joined() }
+}
+
+/// Una oración para leer. La hoja es de la oración entera y no de cada palabra:
+/// filtrada palabra por palabra saldría una frase a la que le faltan pedazos.
+struct Oracion: Hashable {
+    let palabras: [PalabraOracion]
+    let hojas: Set<Hoja>
+
+    /// Se escribe con las sílabas separadas por guion: "mi ma-má me da e-lo-te".
+    init(_ texto: String, hojas: Set<Hoja>) {
+        palabras = texto.split(separator: " ").map { palabra in
+            PalabraOracion(silabas: palabra.split(separator: "-").map(String.init))
+        }
+        self.hojas = hojas
+    }
 }
 
 struct Suma: Identifiable, Hashable {
@@ -109,14 +122,24 @@ enum AppData {
     ]
 
     // MARK: Leer una oración
-    static let oracion: [PalabraOracion] = [
-        .init(texto: "mi", silabas: ["mi"]),
-        .init(texto: "mamá", silabas: ["ma", "má"]),
-        .init(texto: "me", silabas: ["me"]),
-        .init(texto: "da", silabas: ["da"]),
-        .init(texto: "elote", silabas: ["e", "lo", "te"]),
-        .init(texto: "de", silabas: ["de"]),
-        .init(texto: "cenar", silabas: ["ce", "nar"]),
+    //
+    // La primera viene en la hoja 2. Las otras nueve se armaron con las palabras de
+    // las hojas (salen 30 de las 36), y los enlaces ("toma", "usa", "ilumina") solo
+    // usan letras que el niño ya lee: por eso "atole y nata" y no "atole con nata".
+    static let oraciones: [Oracion] = [
+        // ---- Hoja 2 ----
+        .init("mi ma-má me da e-lo-te de ce-nar", hojas: [.dos]),
+        .init("el ne-ne to-ma a-to-le y na-ta", hojas: [.dos]),
+        .init("la ra-ta de la la-ta me da ri-sa", hojas: [.dos]),
+        .init("Ne-na le da a Ro-sa u-na no-ta de a-mor", hojas: [.dos]),
+        .init("Lo-la me-te la li-ma y la pe-lo-ta en la ma-le-ta", hojas: [.dos]),
+
+        // ---- Hoja 3 ----
+        .init("el o-so le da u-na ro-sa a la o-sa", hojas: [.tres]),
+        .init("Ir-ma u-sa la lu-pa y mi-ra el ma-pa", hojas: [.tres]),
+        .init("el pu-ma a-ma la pa-le-ta de li-món", hojas: [.tres]),
+        .init("el sa-po y la ma-ri-po-sa sa-len al pas-to", hojas: [.tres]),
+        .init("el sol i-lu-mi-na la to-rre de la is-la", hojas: [.tres]),
     ]
 
     // MARK: Filtros por hoja
@@ -150,13 +173,8 @@ enum AppData {
         palabras.filter { !$0.hojas.isDisjoint(with: hojas) }
     }
 
-    static func oracion(en hojas: Set<Hoja>) -> [PalabraOracion] {
-        oracion.filter { !$0.hojas.isDisjoint(with: hojas) }
-    }
-
-    /// Todas las sílabas de la oración elegida, en orden.
-    static func oracionSilabas(en hojas: Set<Hoja>) -> [String] {
-        oracion(en: hojas).flatMap(\.silabas)
+    static func oraciones(en hojas: Set<Hoja>) -> [Oracion] {
+        oraciones.filter { !$0.hojas.isDisjoint(with: hojas) }
     }
 
     // MARK: Matemáticas: todas las combinaciones a+b con resultado 2...6

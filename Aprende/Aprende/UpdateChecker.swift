@@ -2,7 +2,8 @@ import Foundation
 
 // MARK: - ¿Hay una versión más nueva en la App Store?
 //
-// Es la ÚNICA llamada de red de toda la app, y pide un dato público: la versión
+// No es la única llamada de red (están el feedback y el karaoke), pero sí la única
+// que se hace sola al abrir la app. Pide un dato público: la versión
 // publicada de este bundle id. No manda nada del niño ni del dispositivo, así
 // que la ficha sigue diciendo "no se recopilan datos".
 //

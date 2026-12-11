@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Pantalla de inicio: raíz de navegación con los tres módulos.
+// Pantalla de inicio: raíz de navegación con los cuatro módulos.
 struct HomeView: View {
     @ObservedObject private var perfil = PerfilStore.shared
 
@@ -58,8 +58,20 @@ struct HomeView: View {
                         }
                         .buttonStyle(PressDownButtonStyle())
 
+                        NavigationLink {
+                            KaraokeView()
+                        } label: {
+                            MenuCard(
+                                emoji: "🎤",
+                                title: "Karaoke",
+                                subtitle: "canta la canción de Navidad",
+                                colors: [Palette.green, Palette.tealDark]
+                            )
+                        }
+                        .buttonStyle(PressDownButtonStyle())
+
                         // Entrada a la zona de adultos: discreta a propósito, debajo
-                        // de los tres módulos y sin color de tarjeta. El niño puede
+                        // de los cuatro módulos y sin color de tarjeta. El niño puede
                         // tocarla; la puerta es la que no pasa. Se llama "Métricas de
                         // aprendizaje" y no "Para adultos" (Felipe, 24 de noviembre):
                         // en una app de 4+, "adultos" se lee como contenido para

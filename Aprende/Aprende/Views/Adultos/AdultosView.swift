@@ -47,6 +47,15 @@ struct AdultosView: View {
             .buttonStyle(PressDownButtonStyle())
 
             NavigationLink {
+                AjusteKaraokeView()
+            } label: {
+                FilaDeAdulto(emoji: "🎤", titulo: "Ajustar el karaoke",
+                             detalle: "Corrige cuándo empieza cada pedacito",
+                             color: Palette.green)
+            }
+            .buttonStyle(PressDownButtonStyle())
+
+            NavigationLink {
                 AcercaDeView()
             } label: {
                 FilaDeAdulto(emoji: "ℹ️", titulo: "Acerca de Aprende",

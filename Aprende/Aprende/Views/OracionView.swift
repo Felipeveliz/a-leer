@@ -20,6 +20,8 @@ struct OracionView: View {
 
     @ObservedObject private var hojas = HojaStore.shared
 
+    /// Cuál de las oraciones de las hojas marcadas se está leyendo.
+    @State private var numero = 0
     @State private var pestana: Pestana = .silabas
     /// Índice del elemento actual (sílaba o palabra, según la pestaña).
     @State private var indice = 0
@@ -41,6 +43,8 @@ struct OracionView: View {
             HojaPicker()
 
             if !oracion.isEmpty {
+                HintText(text: "Oración \(min(numero, oraciones.count - 1) + 1) de \(oraciones.count)")
+
                 pestanas
 
                 switch pestana {
@@ -64,20 +68,36 @@ struct OracionView: View {
                 case .oracion:
                     tarjetaOracion
                 }
+
+                if oraciones.count > 1 {
+                    BigButton(title: "🔄 Otra oración", color: Palette.purple) { otraOracion() }
+                }
             }
         }
         .onChange(of: hojas.clave) {
+            numero = 0
             indice = 0
             resaltada = nil
         }
     }
 
-    /// La oración de las hojas marcadas. Hoy solo la hoja 2 trae oración, así que
-    /// si la hoja elegida no la tiene se enseña la que hay: quien entra a "Leer una
-    /// oración" viene a leer una oración, no a que le digan que no hay.
+    private var oraciones: [Oracion] { AppData.oraciones(en: hojas.seleccionadas) }
+
+    /// Las palabras de la oración elegida. Va con tope porque al desmarcar una hoja
+    /// hay menos oraciones, y la vista se dibuja una vez antes de volver a la primera.
     private var oracion: [PalabraOracion] {
-        let deLasHojas = AppData.oracion(en: hojas.seleccionadas)
-        return deLasHojas.isEmpty ? AppData.oracion : deLasHojas
+        guard !oraciones.isEmpty else { return [] }
+        return oraciones[min(numero, oraciones.count - 1)].palabras
+    }
+
+    /// Van en orden y no al azar, para que salgan todas. Se queda en la misma
+    /// pestaña: quien ya lee la oración completa no tiene que volver a las sílabas.
+    private func otraOracion() {
+        withAnimation(.easeOut(duration: 0.25)) {
+            numero = (numero + 1) % oraciones.count
+            indice = 0
+            resaltada = nil
+        }
     }
 
     private var silabas: [String] { oracion.flatMap(\.silabas) }

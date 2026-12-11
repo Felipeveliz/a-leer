@@ -84,7 +84,7 @@ final class AppDataTests: XCTestCase {
     /// palabras, así que con todas las hojas da más que la lista sola.
     func testFiltrarPorTodasLasHojasDevuelveTodo() {
         XCTAssertEqual(AppData.palabras(en: todasLasHojas).count, AppData.palabras.count)
-        XCTAssertEqual(AppData.oracion(en: todasLasHojas).count, AppData.oracion.count)
+        XCTAssertEqual(AppData.oraciones(en: todasLasHojas).count, AppData.oraciones.count)
 
         let todasLasSilabas = AppData.silabas(en: todasLasHojas).map(\.texto)
         for s in AppData.silabas {
@@ -165,17 +165,17 @@ final class AppDataTests: XCTestCase {
 
     // MARK: Oración
 
-    func testCadaPalabraDeLaOracionCuadraConSusSilabas() {
-        for p in AppData.oracion {
-            XCTAssertEqual(p.texto, p.silabas.joined(),
-                           "las sílabas de '\(p.texto)' no reconstruyen la palabra")
+    /// "Leer una oración" ya no tiene respaldo: cada hoja necesita las suyas.
+    func testCadaHojaTieneOraciones() {
+        for hoja in Hoja.allCases {
+            XCTAssertFalse(AppData.oraciones(en: [hoja]).isEmpty, "\(hoja.nombre) sin oraciones")
         }
     }
 
-    func testOracionSilabasVanEnOrden() {
-        let todas = Set(Hoja.allCases)
-        XCTAssertEqual(AppData.oracionSilabas(en: todas), AppData.oracion.flatMap(\.silabas))
-        XCTAssertFalse(AppData.oracionSilabas(en: todas).isEmpty)
+    func testLaPrimeraOracionEsLaDeLaHoja() {
+        let palabras = AppData.oraciones.first?.palabras ?? []
+        XCTAssertEqual(palabras.map(\.texto), ["mi", "mamá", "me", "da", "elote", "de", "cenar"])
+        XCTAssertEqual(palabras.first { $0.texto == "elote" }?.silabas, ["e", "lo", "te"])
     }
 
     // MARK: Sílabas
