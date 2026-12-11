@@ -50,6 +50,7 @@ pasa() { # pasa <descripcion> <repo> <comando>
 echo "guard-bash.py — bloquea"
 niega "commit con las credenciales en el stage" "$sucio"  "git commit -m x"
 niega "add forzado de las credenciales"         "$limpio" "git add -f Aprende/Aprende/DriveCredentials.swift"
+niega "add forzado de la config de Firebase"   "$limpio" "git add -f Aprende/Aprende/GoogleService-Info.plist"
 niega "add forzado con la opcion larga"         "$limpio" "git add --force Aprende/Aprende/DriveCredentials.swift"
 niega "credenciales en el segundo comando"      "$sucio"  "cd /x && git commit -m y"
 

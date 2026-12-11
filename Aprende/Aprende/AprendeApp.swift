@@ -16,11 +16,19 @@ struct AprendeApp: App {
                         ActualizaView(version: version, enlace: enlace)
                     }
                 }
-                .task { await candado.comprueba() }
+                .task {
+                    TiempoDeUso.shared.empieza()
+                    await candado.comprueba()
+                }
                 // Se vuelve a mirar al volver del fondo: así el candado se
                 // cierra en cuanto sale una versión, sin reabrir la app.
                 .onChange(of: fase) { _, nueva in
-                    guard nueva == .active else { return }
+                    guard nueva == .active else {
+                        TiempoDeUso.shared.pausa()
+                        if nueva == .background { AvanceRemoto.shared.enviaAlSalir() }
+                        return
+                    }
+                    TiempoDeUso.shared.empieza()
                     Task { await candado.comprueba() }
                 }
                 .tint(Palette.blue)

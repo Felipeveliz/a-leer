@@ -2,18 +2,44 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- La app no rastrea, no recopila datos y no habla con ningún servidor. -->
+	<!-- La app no rastrea. Los datos de abajo solo salen si un adulto enciende
+	     "Compartir el avance", que viene apagado (ver AvanceRemoto.swift). -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeName</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+	</array>
 	<!--
 	  UserDefaults es "required reason API": hay que declarar para qué se usa o
 	  App Store Connect manda el aviso ITMS-91053 al subir el build.
 	  CA92.1 = acceder a información de la propia app. Aquí: las estrellas que
-	  guarda ProgressStore, que nunca salen del dispositivo.
+	  guarda ProgressStore y los ajustes de la app.
 	-->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>

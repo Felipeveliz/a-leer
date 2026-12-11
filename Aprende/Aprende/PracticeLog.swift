@@ -7,11 +7,11 @@ import SwiftUI
 // el avance ("¿la 's' le cuesta menos que hace un mes?"). Tres tablas que crecen
 // despacio: una fila por glifo, una por día y una por suma.
 //
-// Nada de esto sale del dispositivo: por eso la ficha de la App Store sigue
-// diciendo "no se recopilan datos" y `PrivacyInfo.xcprivacy` no cambia.
+// Nada de esto sale del dispositivo salvo que un adulto encienda "Compartir el
+// avance" (`AvanceRemoto`), que viene apagado.
 //
-// Lo que se mide es el AVANCE del niño, no el uso de la app: no hay minutos de
-// pantalla, ni sesiones, ni veces que la abrió. Cada número de aquí tiene que
+// Lo que se mide aquí es el AVANCE del niño, no el uso de la app; el tiempo en
+// pantalla va aparte, en `TiempoDeUso`. Cada número de aquí tiene que
 // poder contestarle algo a un adulto sobre cómo va aprendiendo.
 
 // MARK: - Por qué falló un trazo

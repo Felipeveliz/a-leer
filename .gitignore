@@ -9,3 +9,9 @@ Aprende/build/
 *.p8
 *.p12
 *.mobileprovision
+
+# Configuración de Firebase (avance de los niños). Igual que en Delivery Network:
+# el real fuera de git; se versiona Config/GoogleService-Info.sample.plist.
+**/GoogleService-Info.plist
+firebase/.firebase/
+*-debug.log

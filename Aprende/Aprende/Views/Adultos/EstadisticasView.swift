@@ -41,6 +41,7 @@ struct EstadisticasView: View {
                 BloqueSumas(stats: stats)
                 BloquePendientes(stats: stats)
             }
+            BloqueTiempo()
         }
         .navigationTitle("Avance")
     }
@@ -287,6 +288,39 @@ private struct BloqueConstancia: View {
     /// ahí ya fue una sesión completa y el tono no tiene que seguir subiendo.
     private func intensidad(_ trazos: Int) -> Double {
         0.35 + 0.65 * min(1, Double(trazos) / 30)
+    }
+}
+
+// MARK: - Tiempo en la app
+
+private struct BloqueTiempo: View {
+    @ObservedObject private var tiempo = TiempoDeUso.shared
+
+    var body: some View {
+        BloqueDeAdulto(titulo: "Tiempo en la app",
+                       nota: "Solo cuenta con la app abierta en pantalla.") {
+            HStack(alignment: .top, spacing: 10) {
+                dato("Hoy", tiempo.hoy)
+                dato("Últimos 7 días", tiempo.semana)
+                dato("En total", tiempo.total)
+            }
+        }
+        .onAppear { tiempo.actualiza() }
+    }
+
+    private func dato(_ titulo: String, _ segundos: Int) -> some View {
+        VStack(spacing: 2) {
+            Text(TiempoDeUso.texto(segundos))
+                .font(.kid(19))
+                .foregroundStyle(Palette.teal)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text(titulo)
+                .font(.kid(13, .semibold))
+                .foregroundStyle(Palette.gray)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 

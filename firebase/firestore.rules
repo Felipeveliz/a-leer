@@ -1,0 +1,68 @@
+rules_version = '2';
+
+// Avance de los niños cuyo adulto encendió "Compartir el avance".
+//
+// Mismo modelo que `invitacion-eliab`: no hay cuentas, así que el permiso es
+// conocer el id. Cada iPhone o iPad genera el suyo: 24 caracteres al azar.
+//
+//   · Desde la app NADIE lee, lista ni borra. Son datos de niños pequeños: ni
+//     siquiera quien saque la configuración del binario puede ver uno.
+//     Se consultan con `scripts/avance.py` o en la consola de Firebase.
+//   · Escribir está abierto, pero solo con la forma exacta de abajo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /ninos/{id} {
+      allow read, delete: if false;
+      allow create, update: if idValido(id) && ninoValido();
+
+      match /dias/{dia} {
+        allow read, delete: if false;
+        allow create, update: if idValido(id)
+          && dia.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && diaValido();
+      }
+    }
+
+    function idValido(id) {
+      return id.matches('^[a-z0-9]{24}$');
+    }
+
+    function entero(v, tope) {
+      return v is int && v >= 0 && v <= tope;
+    }
+
+    function ninoValido() {
+      let d = request.resource.data;
+      let campos = ['nombre', 'version', 'segundos', 'estrellas', 'karaoke',
+                    'letras', 'sumas', 'actualizadoEn'];
+      return d.keys().hasOnly(campos) && d.keys().hasAll(campos)
+        && d.nombre is string && d.nombre.size() >= 1 && d.nombre.size() <= 80
+        && d.version is string && d.version.size() <= 20
+        && entero(d.segundos, 100000000)
+        && entero(d.estrellas, 1000)
+        && entero(d.karaoke, 100)
+        && d.letras is map && d.letras.size() <= 200
+        && d.sumas is map && d.sumas.size() <= 100
+        && d.actualizadoEn == request.time;
+    }
+
+    function diaValido() {
+      let d = request.resource.data;
+      let campos = ['segundos', 'trazos', 'trazosBien', 'precision', 'sumas',
+                    'sumasBien', 'actualizadoEn'];
+      return d.keys().hasOnly(campos.concat(['letras'])) && d.keys().hasAll(campos)
+        && entero(d.segundos, 86400)
+        && entero(d.trazos, 100000) && entero(d.trazosBien, 100000)
+        && entero(d.sumas, 100000) && entero(d.sumasBien, 100000)
+        && d.precision is number && d.precision >= 0 && d.precision <= 1
+        && (!('letras' in d) || (d.letras is map && d.letras.size() <= 200))
+        && d.actualizadoEn == request.time;
+    }
+
+    // Todo lo demás, cerrado.
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}

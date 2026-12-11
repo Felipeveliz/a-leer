@@ -26,7 +26,7 @@ import subprocess
 import sys
 
 SECRETO = re.compile(
-    r"(^|/)DriveCredentials\.swift$|\.p8$|\.p12$|\.mobileprovision$|(^|/)\.env$"
+    r"(^|/)DriveCredentials\.swift$|(^|/)GoogleService-Info\.plist$|\.p8$|\.p12$|\.mobileprovision$|(^|/)\.env$"
 )
 SEPARADORES = {"&&", "||", "|", ";", "&", "\n"}
 
